@@ -1,1 +1,2 @@
 ## IFLIB Overview from 10,000 Feet
+IFLIB simplifies the process of writing device drivers by creating common library functions and a tested framework for packet transmission and reception. Developers no longer needs to write a device driver entirely from scratch. They can utilize a common code base framework and customize the sections that are unique to a particular driver. The iflib framework handles packet transmission and reception simplifying the process of writing and debugging. 
