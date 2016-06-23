@@ -32,6 +32,30 @@
 
 A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then this is the my_register_function is the only function that needs to be written.
 
+4. Initialize values in the iflib shared context. The mandatory fields must be initialized prior to device attachment. Recommend: Set the remaining functions in your attach_pre code section. 
+     static struct if_shared_ctx portal1_sctx_init = {
+        .isc_magic = IFLIB_MAGIC,    /* DON'T CHANGE ME */
+        .isc_q_align = PAGE_SIZE,    /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
+        .isc_tx_maxsize = PORTAL_TSO_SIZE, /* Transfer max size - normally tso_size */
+
+        .isc_tx_maxsegsize = PAGE_SIZE*4, 
+        .isc_rx_maxsize = PAGE_SIZE*4,
+        .isc_rx_nsegments = 1,      /* Number of receive segments - Default is 1 */
+        .isc_rx_maxsegsize = PAGE_SIZE*4,
+        .isc_ntxd = DEFAULT_TXD,
+        .isc_nrxd = DEFAULT_RXD,
+        .isc_nfl = 1,
+        .isc_qsizes[0] = roundup2((DEFAULT_TXD * sizeof(union portal_tx_desc)) +
+                                                      sizeof(u32), DBA_ALIGN),
+        .isc_qsizes[1] = roundup2(DEFAULT_RXD *
+                                                      sizeof(union portal_rx_desc), DBA_ALIGN),
+        .isc_nqs = 2,
+        .isc_admin_intrcnt = 1,
+        .isc_vendor_info = portal_vendor_info_array,
+        .isc_driver_version = portal_driver_version,
+        .isc_txrx = &portal_txrx,
+        .isc_driver = &portal_if_driver,
+        };
 
 
 
