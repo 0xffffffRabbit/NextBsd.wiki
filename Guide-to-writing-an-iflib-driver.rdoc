@@ -2,7 +2,7 @@
 
 1. #include "ifdi_if.h" 
 
-2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. If improperly implemented iflib will not load the driver or will load it with improprer values. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
+2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. If improperly implemented iflib will not load the driver. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
 
     static pci_vendor_info_t my_vendor_info_array[] = 
     {
