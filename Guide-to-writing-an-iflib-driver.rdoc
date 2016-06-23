@@ -15,7 +15,7 @@
     /* FreeBSD Device Interface Entry Points */   
     static device_method_t portal_methods[] = {
         /* Device interface */
-        DEVMETHOD(device_register, portal_register),
+        DEVMETHOD(device_register, my_register_function),
         DEVMETHOD(device_probe, iflib_device_probe),
         DEVMETHOD(device_attach, iflib_device_attach),
         DEVMETHOD(device_detach, iflib_device_detach),
@@ -29,3 +29,9 @@
     #endif /* PCI_IOV */
         DEVMETHOD_END
     }; 
+
+A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then this is the my_register_function is the only function that needs to be written.
+
+
+
+
