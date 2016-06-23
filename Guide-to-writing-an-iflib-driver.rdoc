@@ -11,7 +11,8 @@
     PVID_END
     }; 
 
-3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions.  
+3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. 
+    /* FreeBSD Device Interface Entry Points */   
     static device_method_t portal_methods[] = {
         /* Device interface */
         DEVMETHOD(device_register, portal_register),
