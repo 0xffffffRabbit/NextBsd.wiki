@@ -1,10 +1,30 @@
 === Detailed guide to writing an iflib driver
 
-1. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. Each entry uses the format of PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
+1. #include "ifdi_if.h" 
+
+2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. If improperly implemented iflib will not load the driver or will load it with improprer values. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
 
     static pci_vendor_info_t my_vendor_info_array[] = 
     {
     PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) Petabit v1 Network Driver"),
     PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) Petabit v2 Network Driver"),
     PVID_END
+    }; 
+
+3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions.  
+    static device_method_t portal_methods[] = {
+        /* Device interface */
+        DEVMETHOD(device_register, portal_register),
+        DEVMETHOD(device_probe, iflib_device_probe),
+        DEVMETHOD(device_attach, iflib_device_attach),
+        DEVMETHOD(device_detach, iflib_device_detach),
+        DEVMETHOD(device_shutdown, iflib_device_shutdown),
+        DEVMETHOD(device_suspend, iflib_device_suspend),
+        DEVMETHOD(device_resume, iflib_device_resume),
+    #ifdef PCI_IOV
+        DEVMETHOD(pci_iov_init, portal_init_iov),
+        DEVMETHOD(pci_iov_uninit, portal_uninit_iov),
+        DEVMETHOD(pci_iov_add_vf, portal_add_vf),
+    #endif /* PCI_IOV */
+        DEVMETHOD_END
     }; 
