@@ -11,7 +11,7 @@
     PVID_END
     }; 
 
-3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. 
+3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then this is the my_register_function is the only function that needs to be written.
     /* FreeBSD Device Interface Entry Points */   
     static device_method_t portal_methods[] = {
         /* Device interface */
@@ -30,15 +30,13 @@
         DEVMETHOD_END
     }; 
 
-A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then this is the my_register_function is the only function that needs to be written.
-
 4. Initialize values in the iflib shared context. The mandatory fields must be initialized prior to device attachment. Recommend: Set the remaining functions in your attach_pre code section. 
      static struct if_shared_ctx portal1_sctx_init = {
-        .isc_magic = IFLIB_MAGIC,    /* DON'T CHANGE ME */
-        .isc_q_align = PAGE_SIZE,    /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
-        .isc_tx_maxsize = PORTAL_TSO_SIZE, /* Transfer max size - normally tso_size */
+        .isc_magic = IFLIB_MAGIC,          /* DON'T CHANGE ME */
+        .isc_q_align = PAGE_SIZE,          /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
+        .isc_tx_maxsize = PORTAL_TSO_SIZE, /* Maximum Transfer Size - normally tso_size */
 
-        .isc_tx_maxsegsize = PAGE_SIZE*4, 
+        .isc_tx_maxsegsize = PAGE_SIZE*4,  /* 
         .isc_rx_maxsize = PAGE_SIZE*4,
         .isc_rx_nsegments = 1,      /* Number of receive segments - Default is 1 */
         .isc_rx_maxsegsize = PAGE_SIZE*4,
