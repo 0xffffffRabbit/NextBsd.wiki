@@ -1,0 +1,10 @@
+=== Guide to writing an iflib driver
+
+1. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. Each entry uses the format of PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with the last entry of all 0s.
+
+    static pci_vendor_info_t my_vendor_info_array[] = 
+    {
+    PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) Petabit v1 Network Driver"),
+    PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) Petabit v2 Network Driver"),
+    PVID_END
+    }; 
