@@ -1,4 +1,4 @@
-=== Guide to writing an iflib driver
+=== Detailed guide to writing an iflib driver
 
 1. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. Each entry uses the format of PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
 
