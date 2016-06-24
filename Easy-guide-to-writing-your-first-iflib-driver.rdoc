@@ -46,10 +46,8 @@ To complete your first iflib driver conversion just follow the steps listed in t
         .isc_nrxd = DEFAULT_RXD,
         .isc_nfl = 1,
 
-        .isc_qsizes[0] = roundup2((DEFAULT_TXD * sizeof(union portal_tx_desc)) +
-                                                      sizeof(u32), DBA_ALIGN),
-        .isc_qsizes[1] = roundup2(DEFAULT_RXD *
-                                                      sizeof(union portal_rx_desc), DBA_ALIGN),
+        .isc_qsizes[0] = roundup2((DEFAULT_TXD * sizeof(union portal_tx_desc)) + sizeof(u32), DBA_ALIGN),
+        .isc_qsizes[1] = roundup2(DEFAULT_RXD *  sizeof(union portal_rx_desc), DBA_ALIGN),
         .isc_nqs = 2,
         .isc_admin_intrcnt = 1,
         .isc_vendor_info = portal_vendor_info_array,
