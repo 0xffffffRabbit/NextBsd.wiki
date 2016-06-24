@@ -3,7 +3,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
 
 1. #include "ifdi_if.h" 
 
-2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load on. If improperly implemented iflib will not load the driver. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry.
+2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
     static pci_vendor_info_t my_vendor_info_array[] = 
     {
@@ -14,7 +14,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
 
 3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
     /* FreeBSD Device Interface Entry Points */   
-    static device_method_t portal_methods[] = {
+    static device_method_t my_methods[] = {
         /* Device interface */
         DEVMETHOD(device_register, my_register_function),
         DEVMETHOD(device_probe, iflib_device_probe),
@@ -34,9 +34,9 @@ To complete your first iflib driver conversion just follow the steps listed in t
 4. Initialize values in the iflib shared context. The mandatory fields must be initialized prior to device attachment. Recommend: Set the remaining functions in your attach_pre code section. 
      static struct if_shared_ctx my_sctx_init = {
         .isc_magic = IFLIB_MAGIC,                 /* DON'T CHANGE ME */
-        .isc_q_align = PAGE_SIZE,                 /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
+        .isc_q_align = BCM_PAGE_SIZE,             /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
 
-        .isc_tx_maxsize = PORTAL_TSO_SIZE,        /* Maximum Transfer Size */
+        .isc_tx_maxsize = BXE_TSO_MAX_SIZE,       /* Maximum Transfer Size */
         .isc_tx_maxsegsize = PAGE_SIZE,           /* Maximum Transfer Segment Size */
         .isc_rx_maxsize = PAGE_SIZE*4,            /* Maximum Receive Size */
         .isc_rx_nsegments = 1,                    /* Number of Receive Segments - Default is 1 */
@@ -55,7 +55,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
         .isc_vendor_info = my_vendor_info_array,
         .isc_driver_version = my_driver_version,
         .isc_txrx = &portal_txrx,
-        .isc_driver = &portal_if_driver,
+        .isc_driver = &my_if_driver,
         };
 
 
