@@ -1,15 +1,14 @@
-=== Easy guide to writing your first iflib driver
+=== Guide to writing your first iflib driver
 To complete your first iflib driver conversion just follow the steps listed in this guide and adjust your code accordingly.
 
 1. #include "ifdi_if.h" 
 
 2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
-    static pci_vendor_info_t my_vendor_info_array[] = 
-    {
-    PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) Petabit v1 Network Driver"),
-    PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) Petabit v2 Network Driver"),
-    PVID_END
+    static pci_vendor_info_t my_vendor_info_array[] = {
+         PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) Petabit v1 Network Driver"),
+         PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) Petabit v2 Network Driver"),
+         PVID_END
     }; 
 
 3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
