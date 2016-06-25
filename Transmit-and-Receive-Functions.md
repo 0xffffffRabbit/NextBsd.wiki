@@ -12,7 +12,7 @@ a developer will need to:
 * Set the pi->ipi_new_pidx to the next pidx to process
 * Set the EOP descriptor for the packet sent to mark it as done 
 
-       typedef struct if_pkt_info {
+         typedef struct if_pkt_info {
 	      uint32_t			ipi_len;	        /* packet length */
 	      bus_dma_segment_t	        *ipi_segs;      /* physical addresses */
 	      uint16_t			ipi_qsidx;      /* queue set index */
@@ -33,9 +33,8 @@ a developer will need to:
 	      uint8_t			ipi_tcp_hflags;	/* tcp header flags */
 	      uint8_t			ipi_ipproto;	/* ip protocol */
 	      /* implied padding */
-        } *if_pkt_info_t;
+          } *if_pkt_info_t;
 
-        void (*isc_txd_flush)(void *sc, uint16_t qid, uint32_t _pidx_or_credits)
 
          
 
