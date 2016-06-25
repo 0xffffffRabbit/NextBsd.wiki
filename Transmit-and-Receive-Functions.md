@@ -6,8 +6,11 @@ Note: The void *sc passed as an argument to all of the following functions is a 
 
        int (*isc_txd_encap)(void *sc, if_pkt_info_t pi)
 
-iflib_encap places an mbuf onto the iflib transmit queue and initializes the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap for transmission. 
-In the isc_txd_encap function the developer will need to set pi->ipi_new_pidx and set the EOP descriptor that will be marked as done.  
+iflib_encap places an mbuf onto the iflib transmit queue and initializes the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap for transmission. In this section 
+a developer will need to:
+* Setup the Advanced Context Descriptor for VLAN, CSUM, or TSO
+* Set the pi->ipi_new_pidx to the next pidx to process
+* Set the EOP descriptor for the packet sent to mark it as done 
 
        typedef struct if_pkt_info {
 	      uint32_t			ipi_len;	        /* packet length */
@@ -32,6 +35,9 @@ In the isc_txd_encap function the developer will need to set pi->ipi_new_pidx an
 	      /* implied padding */
         } *if_pkt_info_t;
 
+        void (*isc_txd_flush)(void *sc, uint16_t qid, uint32_t _pidx_or_credits)
+
+         
 
 
 
