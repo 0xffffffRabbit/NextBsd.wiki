@@ -35,12 +35,14 @@ a developer will need to:
 	      /* implied padding */
           } *if_pkt_info_t;
 
-
           void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)
 
 Update the hardware producer index or increment the descriptors used to _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
-          int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t credits)
+          int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, bool clear)
+
+Notifies iflib of how many new descriptors have been made available/processed since the last update for queue
+_qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is always true.   
          
 
 
