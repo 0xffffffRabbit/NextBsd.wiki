@@ -13,3 +13,8 @@ The iflib framework handles the enqueing, transmiting, and receiving of packets 
           int (*ift_legacy_intr)(void *); 
       } *if_txrx_t; 
 
+      int (*isc_txd_encap)(void *sc, if_pkt_info_t pi)
+
+iflib_encap places an mbuf onto the iflib transmit queue and initializes some fields of the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap.    
+     
+
