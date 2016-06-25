@@ -35,7 +35,7 @@ a developer will need to:
 	      /* implied padding */
           } *if_pkt_info_t;
 
-          void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)`
+          void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)
 
 Update the hardware producer index or increment the descriptors used to _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
