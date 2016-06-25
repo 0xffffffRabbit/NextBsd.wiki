@@ -2,7 +2,7 @@
 
 IFLIB library functions are those used internally by the iflib framework. Developers may wish to use these functions in lieu of writing their own routines. 
 
-Troubleshooting: For interrupt handling use iflib functions: iflib_irq_alloc_generic, iflib_softirq_alloc_generic, iflib_irq_free, iflib_link_state_change, iflib_admin_intr_deferred, iflib_config_gtask_init. 
+Troubleshooting: For interrupt handling use iflib functions
 
 ### Commonly Used IFLIB Field Accessors
      void * iflib_get_softc(if_ctx_t ctx) 
