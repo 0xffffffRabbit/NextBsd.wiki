@@ -30,7 +30,8 @@ To complete your first iflib driver conversion just follow the steps listed in t
         DEVMETHOD_END
     }; 
 
-4. Initialize values in the iflib shared context. The mandatory fields must be initialized prior to device attachment. Recommend: Set the remaining functions in your attach_pre code section. 
+4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields in particular must be completed prior driver registration 
+
      static struct if_shared_ctx my_sctx_init = {
         .isc_magic = IFLIB_MAGIC,                  /* DON'T CHANGE ME */
         .isc_q_align = DBA_ALIGN,                  /* Alignment value, normally DBA_ALIGN or PAGE_SIZE */
