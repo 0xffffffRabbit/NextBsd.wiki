@@ -30,7 +30,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
         DEVMETHOD_END
     }; 
 
-4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields in particular must be completed prior driver registration 
+4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior driver registration 
 
      static struct if_shared_ctx my_sctx_init = {
         .isc_magic = IFLIB_MAGIC,                  /* DON'T CHANGE ME */
@@ -46,14 +46,16 @@ To complete your first iflib driver conversion just follow the steps listed in t
         .isc_nrxd = DEFAULT_RXD,                   /* Number of Receive Descriptors in receive ring */
         .isc_nfl = 2,                              /* Number of Free Lists - Default 1 */
 
-        /* Set size of each transmit queue */
+        /* Set size of each transmit queue  - Default single tx queue */
         /* Troubleshooting: Queue size parameters are entirely dependent on the each individual driver. 
          For example + sizeof(32) is unique to this example driver. */ 
         .isc_txqsizes[0] = roundup2((DEFAULT_TXD * sizeof(union portal_tx_desc)) + sizeof(u32), DBA_ALIGN),
         .isc_txqsizes[1] = roundup2(TX_BD_NUM_PAGES * PAGE_SIZE, DBA_ALIGN),
 
-        /* Set size of each receive queue */  
+        /* Set size of each receive queue - Default single rx queue */  
         .isc_rxqsizes[0] = roundup2(DEFAULT_RXD *  sizeof(union portal_rx_desc), DBA_ALIGN),
+        .isc_rxqsizes[1] = roundup2(RX_BD_NUM_PAGES * PAGE_SIZE, DBA_ALIGN),
+        .isc_rxqsizes[2] = roundup2(RCQ_NUM_PAGES * PAGE_SIZE, DBA_ALIGN), 
         .isc_ntxqs = 2,                           /* Number of Transmit Queues */
         .isc_nrxqs = 3,                           /* Number of Receive Queues */
         .isc_admin_intrcnt = 1,                   /* Number of Admin Interrupts - Default 1 */
@@ -61,6 +63,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
         .isc_driver_version = my_driver_version,  /* Driver Version */
         .isc_txrx = &my_txrx,                     /* Structure containing transmit and receive functions */ 
         .isc_driver = &my_if_driver,
+         ........
         };
 
 5. Set my_sctx iflib shared context varible to the initialized context values.
