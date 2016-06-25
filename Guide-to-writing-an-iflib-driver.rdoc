@@ -84,7 +84,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
                int isc_tx_tso_segments_max; /* Max transmit tso segments */
                int isc_tx_tso_size_max;     /* Max transmit tso size  */
                int isc_tx_tso_segsize_max;  /* Max transmit tso segment size */
-               int isc_rss_table_size;      /* RSS Table Size - Not required if using single queue */
+               int isc_rss_table_size;      /* RSS Table Size - Required for multiple queues */
                ... 
         } *if_softc_ctx_t;
 
