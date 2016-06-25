@@ -4,24 +4,7 @@ IFLIB library functions are those used internally by the iflib framework. Develo
 
 Troubleshooting: For interrupt handling use iflib functions
 
-### Commonly Used IFLIB Field Accessors
-     void * iflib_get_softc(if_ctx_t ctx) 
-Returns a pointer to the hardware driver's softc
 
-     device_t iflib_get_dev(if_ctx_t ctx)
-Returns a pointer to the device structure
-
-     if_t iflib_get_ifp(if_ctx_t ctx)
-Returns a pointer to the driver's network interface 
-
-     struct ifmedia * iflib_get_media(if_ctx_t ctx)
-Returns a pointer to the driver's network interface media structure
-
-     if_softc_ctx_t iflib_get_softc_ctx(if_ctx_t ctx)
-
-
-     if_shared_ctx_t iflib_get_sctx(if_ctx_t ctx) 
-Returns a shared context structure containing initialization values for a device
 
 ### Interrupt Functions
      iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
@@ -35,5 +18,24 @@ interrupt handler function and handler args
      void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
 Registers the device mac with IFLIB
 
+### Commonly Used IFLIB Field Accessors
 
+     void * iflib_get_softc(if_ctx_t ctx) 
+Returns a pointer to the hardware driver's softc
+
+     device_t iflib_get_dev(if_ctx_t ctx)
+Returns a pointer to the device structure
+
+     if_t iflib_get_ifp(if_ctx_t ctx)
+Returns a pointer to the driver's network interface 
+
+     struct ifmedia * iflib_get_media(if_ctx_t ctx)
+Returns a pointer to the driver's network interface media structure
+
+     if_softc_ctx_t iflib_get_softc_ctx(if_ctx_t ctx)
+ Returns a softc context structure containing device values after initialziation
+ Troubleshooting: Values should be initialized in attach_pre or attach_post code section
+
+     if_shared_ctx_t iflib_get_sctx(if_ctx_t ctx) 
+Returns a shared context structure containing initialization values for a device
 
