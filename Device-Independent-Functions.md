@@ -9,10 +9,19 @@ Troubleshooting: For interrupt handling use iflib functions: iflib_irq_alloc_gen
 Returns a pointer to the hardware driver's softc
 
      device_t iflib_get_dev(if_ctx_t ctx)
+Returns a pointer to the device structure
+
      if_t iflib_get_ifp(if_ctx_t ctx)
+Returns a pointer to the driver's network interface 
+
      struct ifmedia * iflib_get_media(if_ctx_t ctx)
+Returns a pointer to the driver's network interface media structure
+
      if_softc_ctx_t iflib_get_softc_ctx(if_ctx_t ctx)
+
+
      if_shared_ctx_t iflib_get_sctx(if_ctx_t ctx) 
+Returns a shared context structure containing initialization values for a device
 
 ### Interrupt Functions
      iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
