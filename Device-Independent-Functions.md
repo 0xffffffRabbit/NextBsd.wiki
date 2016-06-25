@@ -2,8 +2,10 @@
 
 IFLIB library functions are those used internally by the iflib framework. Developers may wish to use these functions in lieu of writing their own routines. 
 
+Highly Recommend: Use all the iflib functions related to interrupts in your code. 
+
 ### Interrupt Functions
-Recommend: Use the iflib functions related to interrupts rather than writing your own routines
+
        iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, iflib_intr_type_t type, 
           driver_filter_t *filter, void *filter_arg, int qid, char *name)
 Interrupt allocation function specifying interrupt _type__[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_ADMIN]
