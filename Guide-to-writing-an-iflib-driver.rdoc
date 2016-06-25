@@ -30,7 +30,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
         DEVMETHOD_END
     }; 
 
-4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior driver registration 
+4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior driver registration: 
 
      static struct if_shared_ctx my_sctx_init = {
         .isc_magic = IFLIB_MAGIC,                  /* DON'T CHANGE ME */
