@@ -18,7 +18,7 @@ Note: The void *sc passed as an argument to all of the following functions is a 
 
 iflib_encap places an mbuf onto the iflib transmit queue and initializes the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap for transmission.  
 
- typedef struct if_pkt_info {
+       typedef struct if_pkt_info {
 	    uint32_t			ipi_len;	        /* packet length */
 	    bus_dma_segment_t	        *ipi_segs;      /* physical addresses */
 	    uint16_t			ipi_qsidx;      /* queue set index */
@@ -39,7 +39,7 @@ iflib_encap places an mbuf onto the iflib transmit queue and initializes the pac
 	    uint8_t			ipi_tcp_hflags;	/* tcp header flags */
 	    uint8_t			ipi_ipproto;	/* ip protocol */
 	    /* implied padding */
-    } *if_pkt_info_t;
+        } *if_pkt_info_t;
 
 
 
