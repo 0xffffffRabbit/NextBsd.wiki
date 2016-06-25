@@ -1,0 +1,30 @@
+## IFLIB library functions - Device Independent
+
+IFLIB library functions are those used internally by the iflib framework. Developers may wish to use these functions in lieu of writing their own routines. 
+
+Troubleshooting: For interrupt handling use iflib functions: iflib_irq_alloc_generic, iflib_softirq_alloc_generic, iflib_irq_free, iflib_link_state_change, iflib_admin_intr_deferred, iflib_config_gtask_init. 
+
+### Commonly Used IFLIB Field Accessors
+     void * iflib_get_softc(if_ctx_t ctx) 
+Returns a pointer to the hardware driver's softc
+
+     device_t iflib_get_dev(if_ctx_t ctx)
+     if_t iflib_get_ifp(if_ctx_t ctx)
+     struct ifmedia * iflib_get_media(if_ctx_t ctx)
+     if_softc_ctx_t iflib_get_softc_ctx(if_ctx_t ctx)
+     if_shared_ctx_t iflib_get_sctx(if_ctx_t ctx) 
+
+### Interrupt Functions
+     iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
+        iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, int qid, char *name)
+Interrupt allocation function specifying interrupt _type__[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_ADMIN]
+interrupt handler function and handler args
+ 
+     iflib_softirq_alloc_generic, iflib_irq_free, iflib_link_state_change, iflib_admin_intr_deferred, iflib_config_gtask_init
+
+### Useful Auxiliary Functions
+     void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
+Registers the device mac with IFLIB
+
+
+
