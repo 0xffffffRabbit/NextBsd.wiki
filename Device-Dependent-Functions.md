@@ -3,8 +3,15 @@
 
 ### Mandatory Queue Setup and Teardown 
 
-During iflib attach 
+During iflib attach ifdi_tx_queues_alloc and ifdi_rx_queues_alloc are called to create the transmit and receive queues respectively. The driver is expected to allocate all transmit and receive queues using:
 
-ifdi_queues_alloc is called during the iflib attach routine. vaddrs and paddrs are arrays of virtual and physical addresses respectively of the hardware transmit and receive queues, and if relevant, any command completion queues. nqs is the number of queues per qset. For a driver with one receive queue and one transmit queue nqs would equal 2. The driver is expected to allocate any soft queues that it needs and make note of the hardware queues.
+     int ifdi_tx_queues_alloc(if_ctx_t ctx,  caddr_t *vaddrs, uint64_t *paddrs, int nqs, int nqsets)
+     int ifdi_rx_queues_alloc(if_ctx_t ctx,  caddr_t *vaddrs, uint64_t *paddrs, int nqs, int nqsets) 
+
+_vaddrs_ and _paddrs_ are arrays of virtual and physical addresses respectively of the hardware transmit and receive queues. If relevant, receiving queues may include any command completion queues, mailbox queues, and event queues. _nqs_ is the number of queues/rings for transmit or receive. _nqsets_ refers to the number of queue instances. For example a driver with 3 transmit, receive, and mailbox queues, would have nqs of 1 for ifdi_tx_queues_alloc, nqs of 2 for ifdi_rx_queues_alloc and nqset of 3 for both.  
+
+     void ifdi_queues_free(if_ctx_t ctx)
+The driver is expected to free any memory that it allocated in both ifdi_tx_queues_alloc and ifdi_rx_queues_alloc. 
+
 
 ### Optional 
