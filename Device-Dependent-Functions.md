@@ -21,7 +21,9 @@ If there is any setup configuration logic needed on a per queue basis, then plac
 ### Device Setup and Teardown Functions
      int ifdi_attach_pre(if_ctx_t ctx)
 
+
      int ifdi_detach(if_ctx_t ctx)
+
 
 ### Optional 
      int ifdi_attach_post(if_ctx_t ctx)
