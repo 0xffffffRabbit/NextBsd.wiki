@@ -11,7 +11,22 @@ During iflib attach ifdi_tx_queues_alloc and ifdi_rx_queues_alloc are called to 
 _vaddrs_ and _paddrs_ are arrays of virtual and physical addresses respectively of the hardware transmit and receive queues. If relevant, receiving queues may include any command completion queues, mailbox queues, and event queues. _nqs_ is the number of queues/rings for transmit or receive. _nqsets_ refers to the number of queue instances. For example a driver with 3 transmit, receive, and mailbox queues, would have nqs of 1 for ifdi_tx_queues_alloc, nqs of 2 for ifdi_rx_queues_alloc and nqset of 3 for both.  
 
      void ifdi_queues_free(if_ctx_t ctx)
-The driver is expected to free any memory that it allocated in both ifdi_tx_queues_alloc and ifdi_rx_queues_alloc. 
-
+The driver is expected to free any memory that was allocated in ifdi_tx_queues_alloc and ifdi_rx_queues_alloc. 
 
 ### Optional 
+     int ifdi_txq_setup(if_ctx_t ctx, uint16_t qid)
+     int ifdi_rxq_setup(if_ctx_t ctx, uint16_t qid)
+If there is any setup configuration logic needed on a per queue basis, then place the code in their respective transmit and receive queue setup functions. Functions are called by iflib during queue initialization. 
+
+### Device Setup and Teardown Functions
+     int ifdi_attach_pre(if_ctx_t ctx)
+
+     int ifdi_detach(if_ctx_t ctx)
+
+### Optional 
+     int ifdi_attach_post(if_ctx_t ctx)
+
+     int ifdi_detach(if_ctx_t ctx) 
+
+
+
