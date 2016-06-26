@@ -77,7 +77,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
           return (my_sctx);
         } 
 
-7. Implement an attach_pre function in which you must
+7. Implement a required attach_pre function in which you must
 * Initialize certain fields in if_softc_ctx_t 
         typedef struct if_softc_ctx {
                int isc_msix_bar;            /* MSIX Base Address Register */
@@ -88,7 +88,13 @@ To complete your first iflib driver conversion just follow the steps listed in t
                int isc_rss_table_size;      /* RSS Table Size - Req for Multiple Queues */
                ... 
         } *if_softc_ctx_t;
-* Allocate pci resources 
+* Allocate pci resources, multicast array memory, and initialize shared code.
+* Notify iflib of the driver's mac address by using iflib_set_mac
+
+8. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
+* Initialization of Statistics 
+* Set an initial default control flow & dmac value
+* Let the hardware know that the driver is loaded 
 
 == Packet Transmission 
 
