@@ -93,9 +93,28 @@ To complete your first iflib driver conversion just follow the steps listed in t
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
 8. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
+* Setup OS specific network interface
 * Initialization of Statistics 
 * Set an initial default control flow & dmac value
 * Let the hardware know that the driver is loaded 
+
+9. Implement code for detach, suspend, resume, and shutdown as is necessary
+    	DEVMETHOD(ifdi_detach, xyz_if_detach),
+	DEVMETHOD(ifdi_shutdown, xyz_if_shutdown),
+	DEVMETHOD(ifdi_suspend, xyz_if_suspend),
+	DEVMETHOD(ifdi_resume, xyz_if_resume),
+
+10. Implement code for transmission and receive queues
+        DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
+	DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
+	DEVMETHOD(ifdi_queues_free, xyz_if_queues_free),
+
+static int
+xyz_if_tx_queues_alloc(if_ctx_t ctx, caddr_t *vaddrs, uint64_t *paddrs, int ntxqs, int ntxqsets) {
+        /* Allocate queue structure memory */
+        myAdapter->my_tx_queues = (struct my_tx_queue *) malloc (sizeof(struct my_tx_queue) * my_number_tx_queue_sets, M_DEVBUF, M_NOWAIT | M_ZERO)
+}
+
 
 == Packet Transmission 
 
