@@ -1,5 +1,5 @@
 ## Device Dependent Functions
-**These routines are registered with iflib by the driver. 
+**These routines are registered with iflib by the driver. **
 
 ### Mandatory Queue Setup and Teardown 
 
