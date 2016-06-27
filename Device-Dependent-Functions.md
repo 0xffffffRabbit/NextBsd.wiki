@@ -18,7 +18,7 @@ The driver is expected to free any memory that was allocated in ifdi_tx_queues_a
      int ifdi_rxq_setup(if_ctx_t ctx, uint16_t qid)
 If there is any setup configuration logic needed on a per queue basis, then place the code in their respective transmit and receive queue setup functions. Functions are called by iflib during queue initialization. 
 
-### Device Setup and Teardown Functions
+## Device Setup and Teardown Functions
      int ifdi_attach_pre(if_ctx_t ctx)
 Contains initialization logic done prior to iflib's creation of queues and interrupts. Troubleshooting: This code section should include initialization of the shared context descriptor's fields isc_softc_ctx.
 
@@ -42,5 +42,29 @@ _ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the V
 
     int ifdi_resume(if_ctx_t ctx)
 
+### Device Configuration
+**Change of State Handlers**
+
+     void ifdi_init(if_ctx_t ctx)
+
+     void ifdi_stop(if_ctx_t ctx)
+
+     void ifdi_multi_set(if_ctx_t ctx)
+
+     int ifdi_mtu_set(if_ctx_t ctx, uint32_t mtu)
+
+     void ifdi_media_status(if_ctx_t ctx, struct ifmediareq *ifr)
+
+     int ifdi_media_change(if_ctx_t ctx)
+
+     void ifdi_promisc_set(if_ctx_t ctx, int flags)
+
+     uint64_t ifdi_get_counter(if_ctx_t ctx, ift_counter cnt)
+
+     void ifdi_update_admin_status(if_ctx_t ctx)
+
+**Optional**
+
+     void ifdi_media_set(if_ctx_t ctx) 
 
 
