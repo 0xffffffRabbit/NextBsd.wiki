@@ -39,7 +39,6 @@ _ifdi_vlan_register is called by the VLAN config eventhandler. _vtag_ is the new
 _ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VLAN tag.
 
     int ifdi_suspend(if_ctx_t ctx)
-
     int ifdi_resume(if_ctx_t ctx)
 
 ### Device Configuration
@@ -75,5 +74,6 @@ _ifdi_update_admin_status updates the OS on the link state. Note: The real check
 **Optional**
 
      void ifdi_media_set(if_ctx_t ctx) 
+Sets configuration values for physical media (ie. copper wire, optical fiber, etc).
 
 
