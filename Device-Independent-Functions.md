@@ -8,15 +8,15 @@ Highly Recommend: Use all the iflib functions related to interrupts in your code
 
        iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, iflib_intr_type_t 
           type, driver_filter_t *filter, void *filter_arg, int qid, char *name)
-Interrupt allocation function specifying interrupt _type__[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_ADMIN]
-interrupt handler function _filter_, handler function args _filter_args_, id number _qid_, 
-and identifying name _name_. 
+Generic interrupt allocation function used primarily to allocate the receive and admin/link interrupts. 
+
+        int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
 
         int ifliib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
         filter, void *filter_arg, driver_intr_t handler, void *arg, char *name)
-For legacy interrupt use. Allocate an interrupt and install a handler that ............................................
+For legacy interrupt use. Allocate an interrupt and install a handler that does not make transparent use of the 
  
-        iflib_softirq_alloc_generic 
+        
         iflib_irq_free 
         iflib_link_state_change 
         iflib_admin_intr_deferred 
