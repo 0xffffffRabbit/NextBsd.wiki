@@ -94,3 +94,13 @@ _ifdi_queue_intr_enable enables queues on queue id _qid_
 **Optional**
      void ifdi_link_intr_enable(if_ctx_t ctx) 
 _ifdi_link_intr_enable is called in response to a link interrupt and the routine implements link interrupts at the hardware level. 
+
+### Optional Service Routines
+     void ifdi_timer(if_ctx_t ctx)
+Timer routine ... that runs every 500m.
+
+     void ifdi_watchdog_reset(if_ctx_t ctx)
+     void ifdi_led_func(if_ctx_t ctx, int onoff)
+     int ifdi_sysctl_int_delay(if_ctx_t ctx, if_int_delay_info_t iidi)
+     int ifdi_i2c_req(if_ctx_t ctx, struct ifi2creq *req) 
+
