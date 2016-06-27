@@ -71,7 +71,7 @@ _ifdi_get_counter is essentially a wrapper around if_get_counter function.
      void ifdi_update_admin_status(if_ctx_t ctx)
 _ifdi_update_admin_status updates the OS on the link state. Note: The real check of the hardware only happens with a link interrupt. 
 
-**Optional**
+####Optional
 
      void ifdi_media_set(if_ctx_t ctx) 
 _ifdi_media_set sets configuration values for physical media (ie. copper wire, optical fiber, etc).
