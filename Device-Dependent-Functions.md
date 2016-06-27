@@ -27,7 +27,7 @@ Performs cleanup and notification functions. Frees any resources allocated by th
 
 ### Optional 
      int ifdi_attach_post(if_ctx_t ctx)
-Function is called after queues and interrupts have been allocated and setup. Place any attach logic that is dependent upon prior queue or interrupt setup here.  
+Function is called after queues and interrupts have been allocated and setup. Code that is dependent upon prior setup of queues, interrupts, and structure initialization should be placed here. 
 
      int ifdi_detach(if_ctx_t ctx) 
 
