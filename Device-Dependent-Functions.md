@@ -27,20 +27,20 @@ Performs cleanup and notification functions. Frees any resources allocated by th
 Troubleshooting: Function is called prior to the release of msi/msix memory and interrupts. 
 
 ### Optional 
-     int ifdi_attach_post(if_ctx_t ctx)
-Function is called after queues and interrupts have been allocated and setup. Code that is dependent upon prior setup of queues, interrupts, and structure initialization should be placed here. An example is 
+     int _ifdi_attach_post(if_ctx_t ctx)
+Function is called after queues and interrupts have been allocated and setup. Code that is dependent upon prior setup of queues, interrupts, and structure initialization should be placed here. Examples include hw initialization, interface setup, and notifying the hardware that the driver is loaded. 
 
-void ifdi_vlan_register(if_ctx_t ctx, uint16_t vtag)
+     void ifdi_vlan_register(if_ctx_t ctx, uint16_t vtag)
 
 _ifdi_vlan_register is called by the VLAN config eventhandler. _vtag_ is the new VLAN tag.
 
-`void	ifdi_vlan_unregister(if_ctx_t ctx, uint16_t vtag)`
+    void ifdi_vlan_unregister(if_ctx_t ctx, uint16_t vtag)
 
 _ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VLAN tag.
 
-`int ifdi_suspend(if_ctx_t ctx)`
+    int ifdi_suspend(if_ctx_t ctx)
 
-`int ifdi_resume(if_ctx_t ctx)`
+    int ifdi_resume(if_ctx_t ctx)
 
 
 
