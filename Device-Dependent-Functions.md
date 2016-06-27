@@ -84,7 +84,8 @@ Routines enable and disable interrupts respectively at the hardware level by set
      void ifdi_queue_intr_enable(if_ctx_t ctx, uint16_t qid)
 _ifdi_queue_intr_enable enables queues on queue id _qid_    
 
-**IOV Support**
+**IOV Support Routines**
+
      int iov_init(if_ctx_t, uint16_t num_vfs, const nvlist_t *params)
      void iov_uninit(if_ctx_t)
      void ifdi_vflr_handle(if_ctx_t ctx)
@@ -92,3 +93,4 @@ _ifdi_queue_intr_enable enables queues on queue id _qid_
 
 **Optional**
      void ifdi_link_intr_enable(if_ctx_t ctx) 
+_ifdi_link_intr_enable is called in response to a link interrupt and the routine implements link interrupts at the hardware level. 
