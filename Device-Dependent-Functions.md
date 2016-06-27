@@ -1,5 +1,5 @@
 ## Device Dependent Functions
-**These are routines that are registered with iflib by the driver that address unique features of a particular device.**
+**These routines are registered with iflib by the driver. 
 
 ### Mandatory Queue Setup and Teardown 
 
@@ -20,10 +20,10 @@ If there is any setup configuration logic needed on a per queue basis, then plac
 
 ### Device Setup and Teardown Functions
      int ifdi_attach_pre(if_ctx_t ctx)
-
+Contains initialization logic done prior to iflib's creation of queues and interrupts. Troubleshooting: This code section should include initialization of the shared context descriptor's fields isc_softc_ctx.
 
      int ifdi_detach(if_ctx_t ctx)
-
+Performs cleanup and notification functions. Frees any resources allocated by the driver in ifdi_attach_pre or ifdi_attach_post. If required notifies the hardware that the driver is unloading.
 
 ### Optional 
      int ifdi_attach_post(if_ctx_t ctx)
