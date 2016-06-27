@@ -24,12 +24,12 @@ Contains initialization logic done prior to iflib's creation of queues and inter
 
      int ifdi_detach(if_ctx_t ctx)
 Performs cleanup and notification functions. Frees any resources allocated by the driver in ifdi_attach_pre or ifdi_attach_post. If required notifies the hardware that the driver is unloading.
+Troubleshooting: Function is called prior to the release of msi/msix memory and interrupts. 
 
 ### Optional 
      int ifdi_attach_post(if_ctx_t ctx)
 Function is called after queues and interrupts have been allocated and setup. Code that is dependent upon prior setup of queues, interrupts, and structure initialization should be placed here. 
 
-     int ifdi_detach(if_ctx_t ctx) 
 
 
 
