@@ -74,6 +74,18 @@ _ifdi_update_admin_status updates the OS on the link state. Note: The real check
 **Optional**
 
      void ifdi_media_set(if_ctx_t ctx) 
-Sets configuration values for physical media (ie. copper wire, optical fiber, etc).
+_ifdi_media_set sets configuration values for physical media (ie. copper wire, optical fiber, etc).
 
+### Interupt Enable/Disable 
+     void ifdi_intr_enable(if_ctx_t ctx)
+     void ifdi_queue_intr_enable(if_ctx_t ctx)
+     void ifdi_intr_disable(if_ctx_t ctx) 
 
+**IOV Support**
+     int iov_init(if_ctx_t, uint16_t num_vfs, const nvlist_t *params)
+     void iov_uninit(if_ctx_t)
+     void ifdi_vflr_handle(if_ctx_t ctx)
+     int ifdi_vf_add(if_ctx_t ctx, uint16_t vfnum, const nvlist_t *params)
+
+**Optional**
+     void ifdi_link_intr_enable(if_ctx_t ctx) 
