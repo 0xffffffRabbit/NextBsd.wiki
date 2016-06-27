@@ -91,12 +91,12 @@ _ifdi_queue_intr_enable enables queues on queue id _qid_
      void ifdi_vflr_handle(if_ctx_t ctx)
      int ifdi_vf_add(if_ctx_t ctx, uint16_t vfnum, const nvlist_t *params)
 
-**Optional**
+####Optional
      void ifdi_link_intr_enable(if_ctx_t ctx) 
 _ifdi_link_intr_enable is called in response to a link interrupt and the routine implements link interrupts at the hardware level. 
 
 ### Optional Service Routines
-     void ifdi_timer(if_ctx_t ctx)
+void ifdi_timer(if_ctx_t ctx)
 Timer routine checks for link status and updates statistics. It runs every 500m.
 
      void ifdi_watchdog_reset(if_ctx_t ctx)
