@@ -61,12 +61,16 @@ _ifdi_mtu_set is the ioctl mtu entry point. It sets the interface mtu to _mtu_ a
 _ifdi_media_status is called whenever the user queries the media status (i.e. link, speed, etc) of the interface using ifconfig. Troubleshooting: The driver is expected to set the link type and speed in ifmr->ifm_active.
 
      int ifdi_media_change(if_ctx_t ctx)
+_ifdi_media_change is called to change various media options (ie. link, speed/duplex, etc.) when the user uses media options with ifconfig. 
 
      void ifdi_promisc_set(if_ctx_t ctx, int flags)
+_ifdi_promisc_set is called to set interface flags using _flags_ which contains the interfaces' ifnet flags.
 
      uint64_t ifdi_get_counter(if_ctx_t ctx, ift_counter cnt)
+_ifdi_get_counter is essentially a wrapper around if_get_counter function.
 
      void ifdi_update_admin_status(if_ctx_t ctx)
+_ifdi_update_admin_status updates the OS on the link state. Note: The real check of the hardware only happens with a link interrupt. 
 
 **Optional**
 
