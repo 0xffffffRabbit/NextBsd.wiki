@@ -78,8 +78,11 @@ _ifdi_media_set sets configuration values for physical media (ie. copper wire, o
 
 ### Interupt Enable/Disable 
      void ifdi_intr_enable(if_ctx_t ctx)
-     void ifdi_queue_intr_enable(if_ctx_t ctx)
      void ifdi_intr_disable(if_ctx_t ctx) 
+Routines enable and disable interrupts respectively at the hardware level by setting the appropriate bits in the driver.
+
+     void ifdi_queue_intr_enable(if_ctx_t ctx, uint16_t qid)
+_ifdi_queue_intr_enable enables queues on queue id _qid_    
 
 **IOV Support**
      int iov_init(if_ctx_t, uint16_t num_vfs, const nvlist_t *params)
