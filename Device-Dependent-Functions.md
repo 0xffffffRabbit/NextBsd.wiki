@@ -76,7 +76,11 @@ _ifdi_update_admin_status updates the OS on the link state. Note: The real check
      void ifdi_media_set(if_ctx_t ctx) 
 _ifdi_media_set sets configuration values for physical media (ie. copper wire, optical fiber, etc).
 
-### Interupt Enable/Disable 
+### Interupts
+     int ifdi_msix_intr_assign(if_ctx_t, int msix)
+_ifdi_msix_intr_assign sets up the MSIX resources and hanlders. The driver will commonly allocate 2 iflib_irq_alloc generic functions (IFLIB_INTR_RX and another for IFLIB_INTR_ADMIN) and iflib_irq_alloc_generic for IFLIB_INTR_TX. 
+Troubleshooting: Allocate the ADMIN interrupt either with the first or last _rid_ value depending upon the driver specifications. 
+
      void ifdi_intr_enable(if_ctx_t ctx)
      void ifdi_intr_disable(if_ctx_t ctx) 
 Routines enable and disable interrupts respectively at the hardware level by setting the appropriate bits in the driver.
