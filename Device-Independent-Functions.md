@@ -30,8 +30,8 @@ iflib_link_state_change is called when the link state changes from up to down or
         void iflib_admin_intr_deferred(if_ctx_t ctx)
 iflib_admin_intr_deferred enqueues the admin task. It is called whenever there is a link status change and generally by the ifdi_timer routine. 
 
-        void iflib_config_gtask_init(if_ctx_t ctx, struct grouptask *gtask, task_fn_t *fn,
-	     char *name)
+        void iflib_config_gtask_init(if_ctx_t ctx, struct grouptask *gtask, 
+             task_fn_t *fn, char *name)
 iflib_config_gtask init provides an interface for asynchronous code execution. The function _fn_ is registered with the grouptask _gtask_ for execution later. Troubleshooting: The routine should be called during queue allocation to register any grouptasks and their handler functions. (ie. ifconfig_gtask_init(ctx, &my_driver_softc->mod_task, my_driver_handler_mod, "mod_task"); 
       
 
