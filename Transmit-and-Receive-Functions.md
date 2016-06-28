@@ -8,9 +8,9 @@ Note: The void *sc passed as an argument to all of the following functions is a 
 
 iflib_encap places an mbuf onto the iflib transmit queue and initializes the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap for transmission. In this section 
 a developer will need to:
-1. Setup the Advanced Context Descriptor for VLAN, CSUM, or TSO 
-1. Set the EOP descriptor for the packet sent to mark it as done 
-1. Set the pi->ipi_new_pidx to the next pidx to process
+* Setup the Advanced Context Descriptor for VLAN, CSUM, or TSO 
+* Set the EOP descriptor for the packet sent to mark it as done 
+* Set the pi->ipi_new_pidx to the next pidx to process
 
 
          typedef struct if_pkt_info {
