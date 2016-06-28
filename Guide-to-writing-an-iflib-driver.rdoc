@@ -82,15 +82,15 @@ To complete your first iflib driver conversion just follow the steps listed in t
 
 7. Implement a required attach_pre function in which you must
 * Initialize certain fields in if_softc_ctx_t 
-     typedef struct if_softc_ctx {
-       int isc_msix_bar;           /* MSIX Base Address Register */
-       int isc_tx_nsegments;       /* Number of Transmit Segments */ 
-       int isc_tx_tso_segments_max;/* Max Transmit tso Segments */
-       int isc_tx_tso_size_max;    /* Max Transmit tso Size  */
-       int isc_tx_tso_segsize_max; /* Max Transmit tso Segment Size */ 
-       int isc_rss_table_size;     /* RSS Table Size- Required for Multiple Queues */  
-        ... 
-     } *if_softc_ctx_t;
+    typedef struct if_softc_ctx {
+      int isc_msix_bar;           /* MSIX Base Address Register */
+      int isc_tx_nsegments;       /* Number of Transmit Segments */ 
+      int isc_tx_tso_segments_max;/* Max Transmit tso Segments */
+      int isc_tx_tso_size_max;    /* Max Transmit tso Size  */
+      int isc_tx_tso_segsize_max; /* Max Transmit tso Segment Size */ 
+      int isc_rss_table_size;     /* RSS Table Size- Required for Multiple Queues */  
+       ... 
+    } *if_softc_ctx_t;
 * Allocate pci resources, multicast array memory, and initialize shared code.
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
