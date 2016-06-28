@@ -12,8 +12,8 @@ int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, iflib_intr_type_
     driver_filter_t *filter, void *filter_arg, int qid, char *name)
 Generic interrupt allocation function used primarily for receive and admin/link interrupts. Allocates an interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link)  Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
 
-       int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, void *arg, 
-                                       int qid, char *name) 
+int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, void
+    *arg, int qid, char *name) 
 Interrupt allocation function used primarily for transmit interrupts. There is no associated function executed when the interrupt is called. 
 
         int iflib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
