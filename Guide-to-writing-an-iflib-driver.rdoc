@@ -6,8 +6,8 @@ To complete your first iflib driver conversion just follow the steps listed in t
 2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
     static pci_vendor_info_t my_vendor_info_array[] = {
-         PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) Petabit v1 Network Driver"),
-         PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) Petabit v2 Network Driver"),
+         PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) v1 Network Driver"),
+         PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) v2 Network Driver"),
          PVID_END
     }; 
 
