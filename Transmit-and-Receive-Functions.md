@@ -40,7 +40,8 @@ a developer will need to:
 
 Update the hardware producer index or increment the descriptors used to _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
-          int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, bool clear)
+          int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, 
+               bool clear)
 
 Notifies iflib of the number of new transmit descriptors that have been made available/processed since the last update for queue _qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is true if isc_txd_credits_update is called by iflib_tx_credit_update and false if the function is called by iflib_tx_can_drain. Analogous to a txeof function. 
          
