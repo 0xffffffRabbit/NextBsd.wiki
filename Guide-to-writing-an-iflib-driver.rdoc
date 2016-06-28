@@ -42,8 +42,8 @@ To complete your first iflib driver conversion just follow the steps listed in t
       .isc_rx_nsegments = 1,           /* Number of Receive Segments - Default 1 */
       .isc_rx_maxsegsize = PAGE_SIZE*4,/* Maximum Receive Segment Size */
 
-      .isc_ntxd = DEFAULT_TXD, /* Number of Transmit Descriptors in transmit ring */
-      .isc_nrxd = DEFAULT_RXD, /* Number of Receive Descriptors in receive ring */   
+      .isc_ntxd = DEFAULT_TXD, /* Number of Transmit Desc in transmit ring */
+      .isc_nrxd = DEFAULT_RXD, /* Number of Receive Desc in receive ring */   
       .isc_nfl = 2,            /* Number of Free Lists - Default 1 */
 
       /* Set size of each transmit queue  - Default single tx queue */
@@ -59,9 +59,9 @@ To complete your first iflib driver conversion just follow the steps listed in t
                                   sizeof(union portal_rx_desc), DBA_ALIGN),
       .isc_rxqsizes[1] = roundup2(RX_BD_NUM_PAGES * PAGE_SIZE, DBA_ALIGN),
       .isc_rxqsizes[2] = roundup2(RCQ_NUM_PAGES * PAGE_SIZE, DBA_ALIGN), 
-      .isc_ntxqs = 2,            /* Number of Transmit Queues */
-      .isc_nrxqs = 3,            /* Number of Receive Queues */
-      .isc_admin_intrcnt = 1     /* Number of Admin Interrupts - Default 1 */
+      .isc_ntxqs = 2,          /* Number of Transmit Queues */
+      .isc_nrxqs = 3,          /* Number of Receive Queues */
+      .isc_admin_intrcnt = 1   /* Number of Admin Interrupts - Default 1 */
       .isc_vendor_info = my_vendor_info_array, /* Vendor Info Table */
       .isc_driver_version = my_driver_version, /* Driver Version */
       .isc_txrx = &my_txrx,  /* Structure containing transmit/receive functions */ 
@@ -83,12 +83,12 @@ To complete your first iflib driver conversion just follow the steps listed in t
 7. Implement a required attach_pre function in which you must
 * Initialize certain fields in if_softc_ctx_t 
         typedef struct if_softc_ctx {
-          int isc_msix_bar;            /* MSIX Base Address Register */
-          int isc_tx_nsegments;        /* Number of Transmit Segments */ 
-          int isc_tx_tso_segments_max; /* Max Transmit tso Segments */
-          int isc_tx_tso_size_max;     /* Max Transmit tso Size  */
-          int isc_tx_tso_segsize_max;  /* Max Transmit tso Segment Size */ 
-          int isc_rss_table_size;      /* RSS Table Size - Required for Multiple Queues */  
+          int isc_msix_bar;           /* MSIX Base Address Register */
+          int isc_tx_nsegments;       /* Number of Transmit Segments */ 
+          int isc_tx_tso_segments_max;/* Max Transmit tso Segments */
+          int isc_tx_tso_size_max;    /* Max Transmit tso Size  */
+          int isc_tx_tso_segsize_max; /* Max Transmit tso Segment Size */ 
+          int isc_rss_table_size;     /* RSS Table Size- Required for Multiple Queues */  
           ... 
         } *if_softc_ctx_t;
 * Allocate pci resources, multicast array memory, and initialize shared code.
