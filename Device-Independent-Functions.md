@@ -11,7 +11,7 @@ Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and possib
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
            int qid, char *name)
-Generic interrupt allocation function used primarily for receive and admin/link interrupts. Allocates an interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link)  Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
+Generic interrupt allocates an interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link)  Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
 
         int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
             void *arg, int qid, char *name) 
@@ -22,15 +22,22 @@ Interrupt allocation function used primarily for transmit interrupts. There is n
 For legacy interrupt use. 
         
         void iflib_irq_free(if_ctx_t ctx, if_irq_t irq_info) 
-Frees associated interrupts that were allocated previously in iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc. 
+iflib_irq_free calls bus_teardown_intr and bus_release_resource on any irqs that were allocated previously in iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc. 
 
-        iflib_link_state_change 
-        iflib_admin_intr_deferred 
-        iflib_config_gtask_init
+        void iflib_link_state_change(if_ctx_t ctx, int link_state, uint64_t baudrate)
+iflib_link_state_change is called when the link state changes from up to down or vice versa. The routine sets the baudrate and notifies the driver of the link change. If the link is down it disables watchdog. 
+
+        void iflib_admin_intr_deferred(if_ctx_t ctx)
+iflib_admin_intr_deferred enqueues the admin task. It is called whenever there is a link status change and generally by the ifdi_timer routine. 
+
+        void iflib_config_gtask_init(if_ctx_t ctx, struct grouptask *gtask, task_fn_t *fn,
+	     char *name)
+iflib_config_gtask init provides an interface for asynchronous code execution. The function _fn_ is registered with the grouptask _gtask_ for execution later. Troubleshooting: The routine should be called during queue allocation to register any grouptasks and their handler functions. (ie. ifconfig_gtask_init(ctx, &my_driver_softc->mod_task, my_driver_handler_mod, "mod_task"); 
+      
 
 ### Useful Auxiliary Functions
      void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
-Registers the device mac with IFLIB
+Registers the device mac with IFLIB. Troubleshooting: Function should be called in ifdi_attach_pre.
 
 ### Commonly Used IFLIB Field Accessors
 
