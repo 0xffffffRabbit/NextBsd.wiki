@@ -5,7 +5,6 @@ IFLIB library functions are those used internally by the iflib framework. Develo
 Highly Recommend: Use all the iflib functions related to interrupts in your code. 
 
 ### Interrupt Functions
-iflib_irq_alloc_generic and iflib_softirq_alloc_generic make transparent use of the device independent layer without the need to explicitly call it for tx and rx. 
 Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and possibly iflib_irq_alloc should be called from the developer implemented ifdi_msix_intr_assign function.  
 
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
@@ -15,7 +14,7 @@ Generic interrupt allocates an interrupt for a particular _irq_ of type [IFLIB_I
 
         int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
             void *arg, int qid, char *name) 
-Interrupt allocation function used primarily for transmit interrupts. There is no associated function executed when the interrupt is called. 
+There is no associated function executed when the interrupt is called. 
 
         int iflib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
             filter, void *filter_arg, driver_intr_t handler, void *arg, char *name)
