@@ -10,17 +10,18 @@ Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and possib
 
        iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, iflib_intr_type_t 
           type, driver_filter_t *filter, void *filter_arg, int qid, char *name)
-Generic interrupt allocation function used primarily for receive and admin/link interrupts. Allocates an interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINk, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. Note: drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
+Generic interrupt allocation function used primarily for receive and admin/link interrupts. Allocates an interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link)  Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
 
         int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
-Interrupt allocation function used for transmit interrupts.
+Interrupt allocation function used primarily for transmit interrupts. There is no associated function executed when the interrupt is called. 
 
         int ifliib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
         filter, void *filter_arg, driver_intr_t handler, void *arg, char *name)
-For legacy interrupt use. Allocate an interrupt and install a handler that does not make transparent use of the 
- 
+For legacy interrupt use. 
         
-        iflib_irq_free 
+        void iflib_irq_free(if_ctx_t ctx, if_irq_t irq_info) 
+Frees associated interrupts that were allocated previously in iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc. 
+
         iflib_link_state_change 
         iflib_admin_intr_deferred 
         iflib_config_gtask_init
