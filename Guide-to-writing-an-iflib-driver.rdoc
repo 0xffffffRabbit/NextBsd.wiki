@@ -30,7 +30,18 @@ To complete your first iflib driver conversion just follow the steps listed in t
         DEVMETHOD_END
     }; 
 
-4. MODULE_DEPEND(my_driver, iflib, 1, 1, 1); 
+4. Register your device methods as part of a module that is a child of PCI bus. 
+   Troubleshooting: This module depends on iflib being in the kernel. 
+      static driver_t xyz_driver = {
+       "xyz", xyz_methods, sizeof(struct xyz_softc)
+      }; 
+
+      devclass_t xyz_devclass;
+      DRIVER_MODULE(xyz, pci, xyz_driver, xyz_devclass, 0, 0);
+
+      MODULE_DEPEND(xyz, pci, 1, 1, 1);
+      MODULE_DEPEND(xyz, ether, 1, 1, 1); 
+      MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
 
 5. Complete _if_methods table to declare device independent functions.
     static device_method_t xyz_if_methods[] = {
@@ -40,9 +51,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
         DEVMETHOD_END
     }; 
 
-6. static driver_t xyz_if_driver = {
-      "xyz_if", xyz_if_methods, sizeof(struct xyz_softc)
-   }; 
+    
 
 4. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior driver registration: 
 
