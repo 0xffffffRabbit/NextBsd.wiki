@@ -34,7 +34,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
 
     static struct if_shared_ctx my_sctx_init = {
       .isc_magic = IFLIB_MAGIC,       /* DON'T CHANGE ME */
-      .isc_q_align = DBA_ALIGN,       /* Alignment value-DBA_ALIGN,PAGE_SIZE,etc*/
+      .isc_q_align = DBA_ALIGN,       /* Alignment value-DBA_ALIGN,PAGE_SIZE,etc */
 
       .isc_tx_maxsize = TSO_MAX_SIZE, /* Maximum Transfer Size */
       .isc_tx_maxsegsize = TSO_MAX_SEG,/* Maximum Transfer Segment Size */
