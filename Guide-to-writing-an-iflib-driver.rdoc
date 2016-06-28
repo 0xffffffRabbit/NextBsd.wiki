@@ -64,7 +64,7 @@ To complete your first iflib driver conversion just follow the steps listed in t
       .isc_admin_intrcnt = 1     /* Number of Admin Interrupts - Default 1 */
       .isc_vendor_info = my_vendor_info_array, /* Vendor Info Table */
       .isc_driver_version = my_driver_version, /* Driver Version */
-      .isc_txrx = &my_txrx,      /* Structure containing transmit/receive functions */ 
+      .isc_txrx = &my_txrx,  /* Structure containing transmit/receive functions */ 
       .isc_driver = &my_if_driver,
        ........
       };
