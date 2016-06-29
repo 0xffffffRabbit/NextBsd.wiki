@@ -38,7 +38,7 @@ a developer will need to:
 
           void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)
 
-Update the hardware producer index or increment the descriptors used to _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
+Update the hardware producer index or increment the descriptors used by _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
           int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, 
                bool clear)
