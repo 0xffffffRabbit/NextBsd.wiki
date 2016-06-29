@@ -48,10 +48,10 @@ Notifies iflib of the number of new transmit descriptors that have been made ava
 
 _isc_rxd_available is a counter function that notifies iflib of the number of new receive descriptors. It calculates for a particular queue _qsid_ starting from a beginning value _cidx_. It does not count empty descriptors. iflib_rxeof uses this count to determine how many times to call iflib_rxd_pkt_get. 
 
-           void (*isc_rxd_refill) (void *sc, uint16_t qsid, uint8_t flid, uint32_t pidx, 
-                 uint64_t *paddrs, caddr_t *vaddrs, uint16_t count)
+           void (*isc_rxd_refill) (void *sc, uint16_t qsid, uint8_t flid, 
+                 uint32_t pidx, uint64_t *paddrs, caddr_t *vaddrs, uint16_t count)
 
-_isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. The _qsid_ refers to the queue id, _pidx_ refers to the starting index, and _paddr_ refers to the physical address. Note: _vaddrs_ is typically not needed and is provided for devices that place their own metadata in the packet header. 
+isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. The _qsid_ refers to the queue id, _pidx_ refers to the starting index, and _paddr_ refers to the physical address. Note: _vaddrs_ is typically not needed and is provided for devices that place their own metadata in the packet header. 
  
            void (*isc_rxd_flush)(void *sc, uint16_t qsid, uint8_t flid, uint32_t pidx) 
 
