@@ -5,21 +5,20 @@ IFLIB library functions are those used internally by the iflib framework. Develo
 Highly Recommend: Use all the iflib functions related to interrupts in your code. 
 
 ### Interrupt Functions
-Whenever an interface receives a packet, it sends an interrupt, which causes an interrupt handler to execute. The interrupt allocation function should be implemented with either iflib_irq_alloc_generic or iflib_irq_alloc (legacy). The interrupt handler should be registered in those functions. 
-Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc should be called from the ifdi_msix_intr_assign function.  
+Whenever an interface receives a packet, it sends an interrupt. This causes the associated interrupt handler to execute. You should allocate interrupts and register their handlers with either iflib_irq_alloc_generic or iflib_irq_alloc (for legacy use). The developer defined implementation of ifdi_msix_intr_assign should include the iflib interrupt allocations functions (ie. iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc).  
 
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
            int qid, char *name)
-Generic interrupt allocates a fast interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link)  Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
+iflib_irq_alloc allocates a fast interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link) along with iflib_fast_intr to enqueue the grouptask. Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
 
         int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
             void *arg, int qid, char *name) 
-There is no associated function executed when the interrupt is called. 
+iflib_softirq_alloc_generic is similiar to iflib_irq_alloc except that there is no associated interrupt handler to execute. When an interrupt occurs the function with the associated _type_ [IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_ADMIN] will execute. For example IFLIB_INTR_TX will result in function _task_fn_tx executing, which checks ring drainage. 
 
         int iflib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
             filter, void *filter_arg, driver_intr_t handler, void *arg, char *name)
-For legacy interrupt use. 
+iflib_irq_alloc is primarily for legacy interrupt use. The function differs in that it does not execute any taskgroups associated with IFLIB_INTR_. It uses its own interrupt handler _handler_ with associated _args_. The routine specifies its own _filter_ and _filter args_ and does not call iflib_fast_intr.
         
         void iflib_irq_free(if_ctx_t ctx, if_irq_t irq_info) 
 iflib_irq_free calls bus_teardown_intr and bus_release_resource on any irqs that were allocated previously in iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc. 
