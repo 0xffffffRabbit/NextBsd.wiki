@@ -56,5 +56,25 @@ isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. Th
            void (*isc_rxd_flush)(void *sc, uint16_t qsid, uint8_t flid, uint32_t pidx) 
 
 _isc_rxd_flush updates the producer pointer on free list _flid_ in queue set number _qsid_ to value _pidx_ to reflect the presence of new buffers.            
-     
+   
+   typedef struct if_rxd_info {
+	    uint16_t iri_qsidx;		/* qset index */
+	    uint16_t iri_vtag;		/* vlan tag - if flag set */
+	    uint16_t iri_len;		/* packet length */
+	    uint16_t iri_next_offset; /* 0 for eop */
+	    uint32_t iri_cidx;		/* consumer index of cq */
+	    uint32_t iri_flowid;	/* RSS hash for packet */
+	    int      iri_flags;		/* mbuf flags for packet */
+	    uint32_t iri_csum_flags; /* m_pkthdr csum flags */
+	    uint32_t iri_csum_data;	/* m_pkthdr csum data */
+	    struct mbuf *iri_m;		/* for driver paths that manage their own rx */
+	    struct ifnet *iri_ifp;	/* some drivers >1 interface per softc */
+	    uint8_t	 iri_rsstype; /* RSS hash type */
+	    uint8_t	 iri_pad;		/* any padding in the received data */
+	    int8_t	 iri_qidx;		/* == -1 -> completion queue event
+							 * >=  0 -> free list id
+							 */
+    } *if_rxd_info_t;
+
+           int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
       
