@@ -37,12 +37,12 @@ a developer will need to:
 
           void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)
 
-_isc_txd_flush should write the hardware producer index or increment the descriptors used by _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register. 
+isc_txd_flush should write the hardware producer index or increment the descriptors used by _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register. 
 
           int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, 
                bool clear)
 
-Notifies iflib of the number of new transmit descriptors that have been made available/processed since the last update for queue _qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is true if isc_txd_credits_update is called by iflib_tx_credit_update and false if the function is called by iflib_tx_can_drain. 
+isc_txd_credits_update notifies iflib of the number of new transmit descriptors that have been made available/processed since the last update for queue _qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is true if isc_txd_credits_update is called by iflib_tx_credit_update and false if the function is called by iflib_tx_can_drain. 
          
            int (*isc_rxd_available) (void *sc, uint16_t qsid, uint32_t cidx)
 
@@ -69,12 +69,12 @@ _isc_rxd_flush updates the producer pointer on free list _flid_ in queue set num
 	      uint32_t iri_csum_data;	         /* m_pkthdr csum data */
 	      struct mbuf *iri_m;		 /* for driver paths that manage their own rx */
 	      struct ifnet *iri_ifp;	         /* some drivers >1 interface per softc */
-	      uint8_t	 iri_rsstype;            /* RSS hash type */
-	      uint8_t	 iri_pad;		 /* any padding in the received data */
-	      int8_t	 iri_qidx;		
+	      uint8_t iri_rsstype;               /* RSS hash type */
+	      uint8_t iri_pad;		         /* any padding in the received data */
+	      int8_t iri_qidx;		
            } *if_rxd_info_t;
 
-           Note an iri_qidx with a value of -1 is a completion queue event. Values >= 0 are free list ids.
+struct if_rxd_info contains packet information for a single receive software descriptor. Note: iri_qidx with a value of -1 is a completion queue event. Values >= 0 are free list ids.
 
            int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
-      
+isc_rxd_pkt_get is called by iflib_rxeof to get the next receive packet and finish initialization of the ri structure. It should make sure that bad packets are discarded, return 0 upon success, and errno on failure.       
