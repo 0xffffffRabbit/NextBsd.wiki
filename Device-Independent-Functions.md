@@ -5,7 +5,8 @@ IFLIB library functions are those used internally by the iflib framework. Develo
 Highly Recommend: Use all the iflib functions related to interrupts in your code. 
 
 ### Interrupt Functions
-Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and possibly iflib_irq_alloc should be called from the developer implemented ifdi_msix_intr_assign function.  
+Whenever an interface receives a packet, it sends an interrupt, which causes an interrupt handler to execute. The interrupt allocation function should be implemented with either iflib_irq_alloc_generic or iflib_irq_alloc (legacy). The interrupt handler should be registered in those functions. 
+Troubleshooting:iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc should be called from the ifdi_msix_intr_assign function.  
 
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
@@ -14,7 +15,6 @@ Generic interrupt allocates a fast interrupt for a particular _irq_ of type [IFL
 
         int iflib_softirq_alloc_generic(if_ctx_t ctx, int rid, iflib_intr_type_t type, 
             void *arg, int qid, char *name) 
-Similar to iflib_irq_alloc_generic, except ......
 There is no associated function executed when the interrupt is called. 
 
         int iflib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t
