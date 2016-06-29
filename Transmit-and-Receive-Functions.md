@@ -57,28 +57,28 @@ isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. Th
 
 _isc_rxd_flush updates the producer pointer on free list _flid_ in queue set number _qsid_ to value _pidx_ to reflect the presence of new buffers.            
    
-           typedef struct if_rxd_info {
-              /* set by iflib */
-	      uint16_t iri_qsidx;		 /* qset index */
-	      uint16_t iri_vtag;		         /* vlan tag - if flag set */
-	      uint16_t iri_len;		         /* packet length */
-	      uint32_t iri_cidx;		         /* consumer index of cq */
-	      struct ifnet *iri_ifp;	         /* some drivers >1 interface per softc */
+          typedef struct if_rxd_info {
+            /* set by iflib */
+              uint16_t iri_qsidx;	      /* qset index */
+              uint16_t iri_vtag;		      /* vlan tag - if flag set */
+	      uint16_t iri_len;		      /* packet length */
+	      uint32_t iri_cidx;		      /* consumer index of cq */
+	      struct ifnet *iri_ifp;	      /* some drivers >1 interface per softc */
 
               /* Updated by the driver */ 
-              uint32_t iri_flowid;	         /* RSS hash for packet */
-	      int      iri_flags;		 /* mbuf flags for packet */
-	      uint32_t iri_csum_flags;           /* m_pkthdr csum flags */
-	      uint32_t iri_csum_data;	         /* m_pkthdr csum data */
-	      uint8_t  iri_nfrags;	 	 /* number of fragments in packet */
-	      uint8_t  iri_rsstype;		 /* RSS hash type */
-	      uint8_t  iri_pad;		         /* any padding in the received data */
-	      if_rxd_frag_t iri_frags;           /* fragments */ 
+              uint32_t iri_flowid;	      /* RSS hash for packet */
+	      int      iri_flags;	      /* mbuf flags for packet */
+	      uint32_t iri_csum_flags;        /* m_pkthdr csum flags */
+	      uint32_t iri_csum_data;	      /* m_pkthdr csum data */
+	      uint8_t  iri_nfrags;	      /* number of fragments in packet */
+	      uint8_t  iri_rsstype;	      /* RSS hash type */
+	      uint8_t  iri_pad;		      /* any padding in the received data */
+	      if_rxd_frag_t iri_frags;        /* fragments */ 
            } *if_rxd_info_t;
 
            typedef struct if_rxd_frag {
-	      uint8_t irf_flid;                  /* free list id */
-	      uint16_t irf_idx;                  /* fragment index */ 
+	      uint8_t irf_flid;               /* free list id */
+	      uint16_t irf_idx;               /* fragment index */ 
            } *if_rxd_frag_t;
 
 struct if_rxd_info contains packet information for a single receive software descriptor. 
