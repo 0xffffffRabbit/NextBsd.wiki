@@ -71,9 +71,10 @@ _isc_rxd_flush updates the producer pointer on free list _flid_ in queue set num
 	      struct ifnet *iri_ifp;	         /* some drivers >1 interface per softc */
 	      uint8_t	 iri_rsstype;            /* RSS hash type */
 	      uint8_t	 iri_pad;		 /* any padding in the received data */
-	      int8_t	 iri_qidx;		 /* == -1 -> completion queue event
-							 * >=  0 -> free list id */
+	      int8_t	 iri_qidx;		
            } *if_rxd_info_t;
+
+           Note an iri_qidx with a value of -1 is a completion queue event. Values >= 0 are free list ids.
 
            int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
       
