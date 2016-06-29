@@ -1,4 +1,4 @@
-## Device Dependent Functions
+## IFLIB Library Functions - Device Dependent
 #####These routines are registered with iflib by the driver. 
 
 ### Mandatory Queue Setup and Teardown 
