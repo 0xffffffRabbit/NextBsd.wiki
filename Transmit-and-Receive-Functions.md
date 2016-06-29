@@ -1,8 +1,7 @@
 ## Packet Transmit and Receive Functions 
+IFLIB handles transparently the entire process of packet enqueueing onto the iflib_txq transmit ring and transmission of the packet onto iflib_rxq receive ring. The developer should implement and customize the functions in struct if_txrx to handle a driver's unique hardware specifications. 
 
-IFLIB handles the enqueing, transmiting, and receiving of packets transparently using its internal framework. A developer will need to notify iflib of their driver's unique specifications relating to packet transmission and receptions. This is done by implementing the functions contained in struct if_txrx. 
-
-Note: The void *sc passed as an argument to all of the following functions is a pointer to the driver's softc.
+Note: The void *sc passed as an argument to all of the following functions is a pointer to the driver's softc. All of the functions are part of struct if_txrx. 
 
        int (*isc_txd_encap)(void *sc, if_pkt_info_t pi)
 
@@ -38,17 +37,24 @@ a developer will need to:
 
           void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)
 
-Update the hardware producer index or increment the descriptors used by _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
+_isc_txd_flush should write the hardware producer index or increment the descriptors used by _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register. 
 
           int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t cidx_init, 
                bool clear)
 
-Notifies iflib of the number of new transmit descriptors that have been made available/processed since the last update for queue _qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is true if isc_txd_credits_update is called by iflib_tx_credit_update and false if the function is called by iflib_tx_can_drain. Analogous to a txeof function. 
+Notifies iflib of the number of new transmit descriptors that have been made available/processed since the last update for queue _qid_. _cidx_init_ refers to the index value of the last packet processed. _clear_ is true if isc_txd_credits_update is called by iflib_tx_credit_update and false if the function is called by iflib_tx_can_drain. 
          
            int (*isc_rxd_available) (void *sc, uint16_t qsid, uint32_t cidx)
 
-Notifies iflib of the number of new descriptors containing new data in queue set _qsid_ starting with index value _cidx_. Analogous to a rxeof function.
+_isc_rxd_available is a counter function that notifies iflib of the number of new receive descriptors. It calculates for a particular queue _qsid_ starting from a beginning value _cidx_. It does not count empty descriptors. iflib_rxeof uses this count to determine how many times to call iflib_rxd_pkt_get. 
 
-           
+           void (*isc_rxd_refill) (void *sc, uint16_t qsid, uint8_t flid, uint32_t pidx, 
+                 uint64_t *paddrs, caddr_t *vaddrs, uint16_t count)
+
+_isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. The _qsid_ refers to the queue id, _pidx_ refers to the starting index, and _paddr_ refers to the physical address. Note: _vaddrs_ is typically not needed and is provided for devices that place their own metadata in the packet header. 
+ 
+           void (*isc_rxd_flush)(void *sc, uint16_t qsid, uint8_t flid, uint32_t pidx) 
+
+_isc_rxd_flush updates the producer pointer on free list _flid_ in queue set number _qsid_ to value _pidx_ to reflect the presence of new buffers.            
      
       
