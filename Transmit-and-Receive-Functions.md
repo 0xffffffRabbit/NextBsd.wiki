@@ -57,7 +57,7 @@ isc_rxd_refill refills the freelist _flid_ if isc_rxd_available returns null. Th
 isc_rxd_flush updates the producer pointer on free list _flid_ in queue set number _qsid_ to value _pidx_ to reflect the presence of new buffers.            
    
         typedef struct if_rxd_info {
-            /* set by iflib */
+              /* set by iflib */
               uint16_t iri_qsidx;	      /* qset index */
               uint16_t iri_vtag;		      /* vlan tag - if flag set */
 	      uint16_t iri_len;		      /* packet length */
@@ -82,5 +82,5 @@ isc_rxd_flush updates the producer pointer on free list _flid_ in queue set numb
 
 struct if_rxd_info contains packet information for a single receive software descriptor. 
 
-           int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
+        int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
 isc_rxd_pkt_get is called by iflib_rxeof to get the next receive packet and finish initialization of the ri structure. It should make sure that bad packets are discarded, return 0 upon success, and errno on failure.       
