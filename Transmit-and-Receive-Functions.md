@@ -12,10 +12,10 @@ a developer will need to:
 * Set the pi->ipi_new_pidx to the next pidx to process
 
         typedef struct if_pkt_info {
-	    uint32_t ipi_len;	        /* packet length */
-	    bus_dma_segment_t	        *ipi_segs;      /* physical addresses */
-	    uint16_t			ipi_qsidx;      /* queue set index */
-	    uint16_t			ipi_nsegs;	/* number of segments */
+	      uint32_t ipi_len;	        /* packet length */
+	      bus_dma_segment_t	        *ipi_segs;      /* physical addresses */
+	      uint16_t			ipi_qsidx;      /* queue set index */
+	      uint16_t			ipi_nsegs;	/* number of segments */
 	    uint16_t			ipi_ndescs;	/* number of descriptors used by encap */
 	    uint16_t			ipi_flags;	/* iflib per-packet flags */
 	    uint32_t			ipi_pidx;	/* start pidx for encap */
