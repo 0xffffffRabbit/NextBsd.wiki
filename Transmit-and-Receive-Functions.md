@@ -1,5 +1,5 @@
 ## Packet Transmit and Receive Functions 
-IFLIB handles transparently the entire process of packet enqueueing onto the iflib_txq transmit ring and transmission of the packet onto iflib_rxq receive ring. The developer should implement and customize the functions in struct if_txrx to handle a driver's unique hardware specifications. 
+IFLIB handles transparently the entire process of packet enqueueing onto the iflib_txq transmit ring and transmission of the packet onto iflib_rxq receive ring. The developer should implement the functions in struct if_txrx to accommodate their driver's hardware. 
 
 Note: The void *sc passed as an argument to all of the following functions is a pointer to the driver's softc. All of the functions are part of struct if_txrx. 
 
@@ -7,8 +7,10 @@ Note: The void *sc passed as an argument to all of the following functions is a 
 
 iflib_encap places an mbuf onto the iflib transmit queue and initializes the packet information structure if_pkt_info_t, which is sent to the developer defined function isc_txd_encap for transmission. In this section 
 a developer will need to:
-* Setup the Advanced Context Descriptor for VLAN, CSUM, or TSO 
-* Set the EOP descriptor for the packet sent to mark it as done 
+* Set each transmit descriptor to transmit base (paddr) for each seg in pi->nsegs
+* Setup up the TSO/CSUM Offload if required
+* Set up the TSO context descriptor if required
+* Mark the last descriptor as done
 * Set the pi->ipi_new_pidx to the next pidx to process
 
         typedef struct if_pkt_info {
@@ -58,21 +60,21 @@ isc_rxd_flush updates the producer pointer on free list _flid_ in queue set numb
    
         typedef struct if_rxd_info {
               /* set by iflib */
-              uint16_t iri_qsidx;	      /* qset index */
-              uint16_t iri_vtag;		      /* vlan tag - if flag set */
-	      uint16_t iri_len;		      /* packet length */
-	      uint32_t iri_cidx;		      /* consumer index of cq */
-	      struct ifnet *iri_ifp;	      /* some drivers >1 interface per softc */
+              uint16_t iri_qsidx;	    /* qset index */
+              uint16_t iri_vtag;		    /* vlan tag - if flag set */
+	      uint16_t iri_len;		    /* packet length */
+	      uint32_t iri_cidx;		    /* consumer index of cq */
+	      struct ifnet *iri_ifp;	    /* some drivers >1 interface per softc */
 
               /* Updated by the driver */ 
-              uint32_t iri_flowid;	      /* RSS hash for packet */
-	      int      iri_flags;	      /* mbuf flags for packet */
-	      uint32_t iri_csum_flags;        /* m_pkthdr csum flags */
-	      uint32_t iri_csum_data;	      /* m_pkthdr csum data */
-	      uint8_t  iri_nfrags;	      /* number of fragments in packet */
-	      uint8_t  iri_rsstype;	      /* RSS hash type */
-	      uint8_t  iri_pad;		      /* any padding in the received data */
-	      if_rxd_frag_t iri_frags;        /* fragments */ 
+              uint32_t iri_flowid;	   /* RSS hash for packet */
+	      int      iri_flags;	   /* mbuf flags for packet */
+	      uint32_t iri_csum_flags;     /* m_pkthdr csum flags */
+	      uint32_t iri_csum_data;	   /* m_pkthdr csum data */
+	      uint8_t  iri_nfrags;	   /* number of fragments in packet */
+	      uint8_t  iri_rsstype;	   /* RSS hash type */
+	      uint8_t  iri_pad;		   /* any padding in the received data */
+	      if_rxd_frag_t iri_frags;     /* fragments */ 
         } *if_rxd_info_t;
 
         typedef struct if_rxd_frag {
