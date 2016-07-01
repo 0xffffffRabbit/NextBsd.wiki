@@ -1,5 +1,4 @@
 === Guide to writing your first iflib driver
-To complete your first iflib driver conversion just follow the steps listed in this guide and adjust your code accordingly.
 
 #### Setup and Initialization 
 1. #include "ifdi_if.h" 
