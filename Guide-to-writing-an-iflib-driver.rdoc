@@ -30,20 +30,11 @@
         DEVMETHOD_END
     }; 
 
-4. Register your device methods as part of a module that is a child of PCI bus. 
-   Troubleshooting: This module depends on pci, ether, and iflib being in the kernel. 
-      static driver_t xyz_driver = {
-       "xyz", xyz_methods, sizeof(struct xyz_softc)
-      }; 
+4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
+   Troubleshooting: This module depends on iflib being in the kernel. 
 
-      devclass_t xyz_devclass;
-      DRIVER_MODULE(xyz, pci, xyz_driver, xyz_devclass, 0, 0);
+     MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
 
-      MODULE_DEPEND(xyz, pci, 1, 1, 1);
-      MODULE_DEPEND(xyz, ether, 1, 1, 1); 
-      MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
-
-5. Complete _if_methods table to declare device independent functions.
     static device_method_t xyz_if_methods[] = {
         DEVMETHOD(ifdi_attach_pre, xyz_if_attach_pre),
         ....
