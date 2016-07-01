@@ -33,7 +33,7 @@
 4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
    Troubleshooting: This module depends on iflib being in the kernel. 
 
-   MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
+    MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
 
     static device_method_t xyz_if_methods[] = {
         DEVMETHOD(ifdi_attach_pre, xyz_if_attach_pre),
@@ -88,7 +88,7 @@
 6. Set my_sctx iflib shared context varible to the initialized context values.
         if_shared_ctx_t my_sctx = &my_sctx_init; 
 
-8. Create a my_register_function. This function will do any necessary runtime checking on kenv tunable variables. It will return the shared context my_sctx. 
+7. Create a my_register_function. This function will do any necessary runtime checking on kenv tunable variables. It will return the shared context my_sctx. 
         static void *
         my_register_function(device_t dev) 
         {
@@ -96,7 +96,7 @@
           return (my_sctx);
         } 
 
-9. Implement a required attach_pre function in which you must
+8. Implement a required attach_pre function in which you must
 * Initialize certain fields in if_softc_ctx_t 
    typedef struct if_softc_ctx {
      int isc_msix_bar;           /* MSIX Base Address Register */
@@ -107,26 +107,33 @@
      int isc_rss_table_size;  /* RSS Table Size- Required for Multiple Queues */  
       ... 
    } *if_softc_ctx_t;
+* Initialize the struct xyz_softc
+* Initialize .isc_nrxd, .isc_ntxd .isc_txqsizes, .isc_rxqsizes .isc_max_txqsets /.isc_max_rxsets
 * Allocate pci resources, multicast array memory, and initialize shared code.
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
+Note: iflib handles vlan attachment 
 
-10. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
+9. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
 * Set an initial default control flow & dmac value
 * Let the hardware know that the driver is loaded 
 
-11. Implement code for detach, suspend, resume, and shutdown as is necessary
-    	DEVMETHOD(ifdi_detach, xyz_if_detach),
+10. Implement code for detach, suspend, resume, and shutdown as is necessary
+    	DEVMETHOD(ifdi_detach, xyz_if_detach),     
 	DEVMETHOD(ifdi_shutdown, xyz_if_shutdown),
 	DEVMETHOD(ifdi_suspend, xyz_if_suspend),
 	DEVMETHOD(ifdi_resume, xyz_if_resume),
 
-12. Implement code for transmission and receive queues
+11. Implement code for transmission and receive queues
         DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
 	DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
 	DEVMETHOD(ifdi_queues_free, xyz_if_queues_free),
+
+12. Implement code for Required Functions
+        DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
+        DEVMETHOD(ifdi_init, xyz_if_init), 
 
 #### Interrupts
 
