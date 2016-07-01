@@ -33,7 +33,7 @@
 4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
    Troubleshooting: This module depends on iflib being in the kernel. 
 
-     MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
+   MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
 
     static device_method_t xyz_if_methods[] = {
         DEVMETHOD(ifdi_attach_pre, xyz_if_attach_pre),
@@ -46,7 +46,7 @@
         "xyz_if", xyz_if_methods, sizeof(struct xyz_softc)
     }; 
 
-6. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior to driver registration: 
+5. The iflib shared context structure if_shared_ctx contains initialization values. The following fields must be completed prior to driver registration: 
 
     static struct if_shared_ctx my_sctx_init = {
       .isc_magic = IFLIB_MAGIC,       /* DON'T CHANGE ME */
@@ -85,7 +85,7 @@
        ........
       };
 
-7. Set my_sctx iflib shared context varible to the initialized context values.
+6. Set my_sctx iflib shared context varible to the initialized context values.
         if_shared_ctx_t my_sctx = &my_sctx_init; 
 
 8. Create a my_register_function. This function will do any necessary runtime checking on kenv tunable variables. It will return the shared context my_sctx. 
