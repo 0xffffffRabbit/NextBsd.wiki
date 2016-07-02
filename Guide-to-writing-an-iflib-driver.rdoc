@@ -112,7 +112,7 @@
 * Allocate pci resources, multicast array memory, and initialize shared code.
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
-* Note: iflib handles vlan attachment/detachment 
+Note: iflib handles vlan attachment/detachment 
 
 9. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
 * Setup OS specific network interface
@@ -134,13 +134,33 @@
 12. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
         DEVMETHOD(ifdi_init, xyz_if_init), 
-Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function,  code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc, 
+        DEVMETHOD(ifdi_media_status, xyz_if_media_status)
+        DEVMETHOD(ifdi_media_change, xyz_if_media_change)
+        DEVMETHOD(ifdi_promisc_set, xyz_if_promisc_set) 
+        DEVMETHOD(ifdi_multi_set, xyz_if_multi_set)
+        DEVMETHOD(ifdi_timer, xyz_if_timer)
+        DEVMETHOD(ifdi_stop, xyz_if_stop)
+        DEVMETHOD(ifdi_intr_enable, xyz_if_intr_enable)
+        DEVMETHOD(ifdi_intr_disable, xyz_if_intr_disable)
+        DEVMETHOD(ifdi_vlan_register, xyz_if_vlan_register)
+        DEVMETHOD(ifdi_vlan_unregister, xyz_if_vlan_unregister)
+
+Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function,  code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc.
 Troubleshooting: Substitute iflib_link_state_change function for any existing link_state_change function.
 
 13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
 === Interrupts
 14. Setup MSIX/MSI/Legacy interrupt routines 
+msix_intr_assign 
+
+MSIX Interrupt Service Routine is required and should take a void *arg (pointer to softc structure) and return 
+FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
+
+        static void xyz_if_update_admin_status(if_ctx_t ctx) 
+Tasklet handler for MSIX Adminq interrupts. 
+
+
 
 === Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
