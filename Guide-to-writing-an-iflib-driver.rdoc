@@ -128,6 +128,10 @@ Note: iflib handles vlan attachment/detachment
 	DEVMETHOD(ifdi_resume, xyz_if_resume),
 
 11. Implement code for transmission, receive queues, and freeing queues - 
+        DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
+        DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
+        DEVMETHOD(ifdi_queues_free, xyz_if_queues_free)
+
         static int xyz_if_tx_queues_alloc(if_ctx_t ctx, caddr_t *vaddrs, uint64_t 
                                           *paddrs, int ntxqs, int ntxqsets) {
         .... 
@@ -158,8 +162,6 @@ Note: iflib handles vlan attachment/detachment
             ....
         }
 
-Iterate through the queues and malloc memory for the transmit buffer. 
-
 12. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
         DEVMETHOD(ifdi_init, xyz_if_init), 
@@ -180,8 +182,30 @@ Troubleshooting: Substitute iflib_link_state_change function for any existing li
 13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
 === Interrupts
-14. Setup MSIX/MSI/Legacy interrupt routines 
-msix_intr_assign 
+14. Setup MSIX/MSI/Legacy interrupt routines and handlers
+Troubleshooting: admin que will either be first or last depending upon driver specifications 
+        static int xyz_if_msix_intr_assign(if_ctx_t ctx, int msix) {
+           struct  xyz_rx_queue *rx_que = xyz_softc->rx_queues;
+           struct  xyz_tx_queue *tx_que; 
+           ....
+           for (int i = 0; i < xyz_softc->num_rx_queues; i++, vectors++, xyz_softc->rx_queues++) {
+                rid = vector + 1; 
+                iflib_irq_alloc_generic(ctx, &rx_que->que_irq, rid, IFLIB_INTR_RX, xyz_msix_que,
+                                        rx_que, rx_que->index, buf)
+           }
+           ....
+           for (int i = 0; i < xyz_softc->num_tx_queues; i++) {
+                snprintf(buf, sizeof(buf), "txq%d", i); 
+                tx_que = &adapter->tx_queues[i];
+                iflib_softirq_alloc_generic(ctx, rid, IFLIB_INTR_TX, tx_que, tx_que->txr.me, buf); 
+           }
+           rid = vector + 1; 
+           iflib_irq_alloc_generic(ctx, &adapter->irq, rid, IFLIB_INTR_ADMIN, 
+                                   xyz_msix_link, xyz_softc, 0, "aq"); 
+        }
+
+
+
 
 MSIX Interrupt Service Routine is required and should take a void *arg (pointer to softc structure) and return 
 FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
