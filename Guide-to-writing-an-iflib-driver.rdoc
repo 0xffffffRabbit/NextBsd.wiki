@@ -112,7 +112,7 @@
 * Allocate pci resources, multicast array memory, and initialize shared code.
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
-Note: iflib handles vlan attachment/detachment 
+* Note: iflib handles vlan attachment/detachment 
 
 9. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
 * Setup OS specific network interface
