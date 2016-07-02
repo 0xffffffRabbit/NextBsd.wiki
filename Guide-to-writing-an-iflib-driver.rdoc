@@ -128,8 +128,8 @@ Note: iflib handles vlan attachment/detachment
 	DEVMETHOD(ifdi_resume, xyz_if_resume),
 
 11. Implement code for transmission, receive queues, and freeing queues - 
-        static int xyz_if_tx_queues_alloc(if_ctx_t ctx, caddr_t *vaddrs, uint64_t *paddrs, 
-                                          int ntxqs, int ntxqsets) {
+        static int xyz_if_tx_queues_alloc(if_ctx_t ctx, caddr_t *vaddrs, uint64_t 
+                                          *paddrs, int ntxqs, int ntxqsets) {
         .... 
         /* Allocate queue memory structure */
          xyz_softc->tx_queues = (struct xyz_tx_queue *)malloc(sizeof(struct xyz_tx_queue)
@@ -142,7 +142,20 @@ Note: iflib handles vlan attachment/detachment
             /* Allocate memory for transmit buffers */ 
             txr->tx_buffers = (struct xyz_tx_buf *)malloc(struct xyz_tx_buf) * 
                                xyz_sctx->isc_ntxd, M_DEVBUF, M_NOWAIT | M_ZERO;
-
+            ....
+            /* Get the virtual and physical address of the hardware queues */
+            txr->tx_base = (union xyz_tx_desc *)vaddrs[i];
+            txr->tx_paddr = paddrs[i];
+            ....
+            /* If required set eop to -1 */
+            for (j = 0; j < xyz_sctx->isc_ntxd; j++) {
+                txr->tx_buffers[j].eop = -1;
+            }
+            ....
+            /* Initialize and attach task groups */
+            iflib_config_gtask_init(ctx, &adapter->mod_task, xyz_handle_mod, "mod_task");
+            iflib_config_gtask_init(ctx, &adapter->phy_task, xyz_handle_phy, "phy_task"); 
+            ....
         }
 
 Iterate through the queues and malloc memory for the transmit buffer. 
