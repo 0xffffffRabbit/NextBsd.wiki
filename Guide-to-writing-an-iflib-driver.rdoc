@@ -98,15 +98,15 @@
 
 8. Attach_pre function:
 
-        typedef struct if_softc_ctx {
-          int isc_msix_bar;           /* MSIX Base Address Register */
-          int isc_tx_nsegments;       /* Number of Transmit Segments */ 
-          int isc_tx_tso_segments_max;/* Max Transmit Tso Segments */
-          int isc_tx_tso_size_max;    /* Max Transmit Tso Size  */
-          int isc_tx_tso_segsize_max; /* Max Transmit Tso Segment Size */ 
-          int isc_rss_table_size;  /* RSS Table Size- Required for Multiple Queues */  
+      typedef struct if_softc_ctx {
+        int isc_msix_bar;           /* MSIX Base Address Register */
+        int isc_tx_nsegments;       /* Number of Transmit Segments */ 
+        int isc_tx_tso_segments_max;/* Max Transmit Tso Segments */
+        int isc_tx_tso_size_max;    /* Max Transmit Tso Size  */
+        int isc_tx_tso_segsize_max; /* Max Transmit Tso Segment Size */ 
+        int isc_rss_table_size;  /* RSS Table Size- Required for Multiple Queues */  
           ... 
-       } *if_softc_ctx_t;
+      } *if_softc_ctx_t;
 * Initialize certain fields in if_softc_ctx_t 
 * Initialize the struct xyz_softc
 * Initialize .isc_nrxd, .isc_ntxd .isc_txqsizes, .isc_rxqsizes .isc_max_txqsets /.isc_max_rxsets
