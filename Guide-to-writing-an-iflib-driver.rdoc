@@ -96,7 +96,7 @@
           return (my_sctx);
         } 
 
-8. Attach_pre function:
+8. Implement the Attach_pre function:
 
       typedef struct if_softc_ctx {
         int isc_msix_bar;           /* MSIX Base Address Register */
@@ -131,6 +131,11 @@ Note: iflib handles vlan attachment/detachment
         DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
 	DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
 	DEVMETHOD(ifdi_queues_free, xyz_if_queues_free),
+
+For tx_queues_alloc and rx_queues_alloc allocate the queue structure memory with malloc
+ie. xyz_softc->tx_queues = (struct xyz_tx_queue *)malloc(sizeof(struct xyz_tx_queue) * ntxqsets, M_DEVBUF, M_NOWAIT | M_ZERO))
+
+Iterate through the queues and malloc memory for the transmit buffer. 
 
 12. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
