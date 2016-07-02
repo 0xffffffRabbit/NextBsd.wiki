@@ -204,14 +204,9 @@ Troubleshooting: admin que will either be first or last depending upon driver sp
                                    xyz_msix_link, xyz_softc, 0, "aq"); 
         }
 
-
-
-
-MSIX Interrupt Service Routine is required and should take a void *arg (pointer to softc structure) and return 
-FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
-
-        static void xyz_if_update_admin_status(if_ctx_t ctx) 
-Tasklet handler for MSIX Adminq interrupts. 
+        static int xyz_msix_que(void *arg)
+        static int xyz_msix_link(void *arg)
+MSIX Interrupt and link interrupt service routines are required and should take a void *arg (pointer to softc structure) and return FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
 
 === Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
@@ -229,7 +224,9 @@ Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then
              xyz_intr
         }; 
 
-In your equivalent xyz_txrx.c define txrx legacy interrupt handler and customize the functions contained in if_txrx according to your device's specifications. 
+In your equivalent xyz_txrx.c define txrx legacy interrupt handler xyz_intr and customize the functions contained in if_txrx. 
+
+        
 
 
 
