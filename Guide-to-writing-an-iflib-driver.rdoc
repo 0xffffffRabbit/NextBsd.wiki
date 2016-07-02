@@ -101,10 +101,10 @@
       typedef struct if_softc_ctx {
         int isc_msix_bar;           /* MSIX Base Address Register */
         int isc_tx_nsegments;       /* Number of Transmit Segments */ 
-        int isc_tx_tso_segments_max;/* Max Transmit Tso Segments */
-        int isc_tx_tso_size_max;    /* Max Transmit Tso Size  */
-        int isc_tx_tso_segsize_max; /* Max Transmit Tso Segment Size */ 
-        int isc_rss_table_size;  /* RSS Table Size- Required for Multiple Queues */  
+        int isc_tx_tso_segments_max;/* Max Transmit TSO Segments */
+        int isc_tx_tso_size_max;    /* Max Transmit TSO Size  */
+        int isc_tx_tso_segsize_max; /* Max Transmit TSO Segment Size */ 
+        int isc_rss_table_size; /* RSS Table Size- Required for Multiple Queues */  
           ... 
       } *if_softc_ctx_t;
 * Initialize certain fields in if_softc_ctx_t 
@@ -127,13 +127,21 @@ Note: iflib handles vlan attachment/detachment
 	DEVMETHOD(ifdi_suspend, xyz_if_suspend),
 	DEVMETHOD(ifdi_resume, xyz_if_resume),
 
-11. Implement code for transmission, receive queues, and freeing queues - Partial implementation for tx queue allocation provided below:
+11. Implement code for transmission, receive queues, and freeing queues - 
+        static int xyz_if_tx_queues_alloc(if_ctx_t ctx, caddr_t *vaddrs, uint64_t *paddrs, 
+                                          int ntxqs, int ntxqsets) {
+        .... 
         /* Allocate queue memory structure */
          xyz_softc->tx_queues = (struct xyz_tx_queue *)malloc(sizeof(struct xyz_tx_queue)
                                  * ntxqsets, M_DEVBUF, M_NOWAIT | M_ZERO))
-  
+        .....
         /* Iterate through queue list */
         for (i = 0, my_queue = xyz_softc->tx_queues; i < ntxqsets; i++, my_queue++) {
+            struct tx_ring *txr = &my_queue->txr;
+
+            /* Allocate memory for transmit buffers */ 
+            txr->tx_buffers = (struct xyz_tx_buf *)malloc(struct xyz_tx_buf) * 
+                               xyz_sctx->isc_ntxd, M_DEVBUF, M_NOWAIT | M_ZERO;
 
         }
 
@@ -153,7 +161,7 @@ Iterate through the queues and malloc memory for the transmit buffer.
         DEVMETHOD(ifdi_vlan_register, xyz_if_vlan_register)
         DEVMETHOD(ifdi_vlan_unregister, xyz_if_vlan_unregister)
 
-Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function,  code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc.
+Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function, code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc, and mbuf related code.
 Troubleshooting: Substitute iflib_link_state_change function for any existing link_state_change function.
 
 13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
@@ -167,8 +175,6 @@ FILTER_HANDLED or FILTER_SCHEDULE_THREAD.
 
         static void xyz_if_update_admin_status(if_ctx_t ctx) 
 Tasklet handler for MSIX Adminq interrupts. 
-
-
 
 === Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
