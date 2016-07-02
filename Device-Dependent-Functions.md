@@ -47,7 +47,7 @@ _ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the V
 **Change of State Handlers**
 
      void ifdi_init(if_ctx_t ctx) 
-Initialization routine used in two ways. It is used by the stack as init entry point in the network interface structure. It is also used by the driver as a hardware/software initialization to get a consistent state (reset the chip and enable the receiver unit. Troubleshooting: It should mark the interface as running, but not active (IFF_DRV_RUNNING, ~IIF_DRV_OACTIVE).
+Initialization routine used in two ways. It is used by the stack as init entry point in the network interface structure. It is also used by the driver for hardware/software initialization to get a consistent state (reset the chip and enable the receiver unit. Troubleshooting: It should mark the interface as running, but not active (IFF_DRV_RUNNING, ~IIF_DRV_OACTIVE).
 
      void ifdi_stop(if_ctx_t ctx)
 _ifdi_stop should disable all traffic on the interface. It should update the stack by setting the link_up to false and calling _if_update_admin_status.
@@ -80,7 +80,7 @@ _ifdi_media_set sets configuration values for physical media (ie. copper wire, o
 
 ### Interupts
      int ifdi_msix_intr_assign(if_ctx_t, int msix)
-_ifdi_msix_intr_assign sets up the MSIX resources and hanlders. The driver will commonly allocate 2 iflib_irq_alloc generic functions (IFLIB_INTR_RX and another for IFLIB_INTR_ADMIN) and iflib_irq_alloc_generic for IFLIB_INTR_TX. 
+_ifdi_msix_intr_assign sets up the MSIX resources and handlers. The driver will commonly allocate 2 iflib_irq_alloc generic functions (IFLIB_INTR_RX and IFLIB_INTR_ADMIN) and iflib_irq_alloc_generic for IFLIB_INTR_TX. 
 Troubleshooting: Allocate the ADMIN interrupt either with the first or last _rid_ value depending upon the driver specifications. 
 
      void ifdi_intr_enable(if_ctx_t ctx)
