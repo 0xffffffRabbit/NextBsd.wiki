@@ -127,9 +127,11 @@ Note: iflib handles vlan attachment/detachment
 	DEVMETHOD(ifdi_suspend, xyz_if_suspend),
 	DEVMETHOD(ifdi_resume, xyz_if_resume),
 
-11. Implement code for transmission and receive queues
-
-ie. xyz_softc->tx_queues = (struct xyz_tx_queue *)malloc(sizeof(struct xyz_tx_queue) * ntxqsets, M_DEVBUF, M_NOWAIT | M_ZERO))
+11. Implement code for transmission, receive queues, and freeing queues - Partial implementation for tx queue allocation provided below:
+        /* Allocate queue memory structure */
+         xyz_softc->tx_queues = (struct xyz_tx_queue *)malloc(sizeof(struct xyz_tx_queue)
+                                 * ntxqsets, M_DEVBUF, M_NOWAIT | M_ZERO))
+  
 
 Iterate through the queues and malloc memory for the transmit buffer. 
 
