@@ -1,6 +1,6 @@
-=== Guide to writing your first iflib driver
+=== Guide to writing an iflib driver
 
-#### Setup and Initialization 
+=== Setup and Initialization 
 1. #include "ifdi_if.h" 
 
 2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
@@ -112,7 +112,7 @@
 * Allocate pci resources, multicast array memory, and initialize shared code.
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
-Note: iflib handles vlan attachment 
+Note: iflib handles vlan attachment/detachment 
 
 9. Implement an optional attach_post function to initialize values after iflib attach is called. It may include the following:
 * Setup OS specific network interface
@@ -134,10 +134,15 @@ Note: iflib handles vlan attachment
 12. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
         DEVMETHOD(ifdi_init, xyz_if_init), 
+Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function,  code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc, 
+Troubleshooting: Substitute iflib_link_state_change function for any existing link_state_change function.
 
-#### Interrupts
+13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
-#### Packet Transmit and Receive
+=== Interrupts
+14. Setup MSIX/MSI/Legacy interrupt routines 
+
+=== Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
         extern struct if_txrx xyz_txrx;
 
