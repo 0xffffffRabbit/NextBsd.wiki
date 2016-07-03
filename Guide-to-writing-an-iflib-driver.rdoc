@@ -224,8 +224,12 @@ Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then
              xyz_intr
         }; 
 
-In your equivalent xyz_txrx.c define txrx legacy interrupt handler xyz_intr and customize the functions contained in if_txrx. 
-
+         
+isc_txd_encap function prepares a packet for transmission by setting up the appropriate context descriptor for VLAN, CSUM, or TSO and marking the end of packet. It updates the pi->ipi_new_pidx to the next packet.
+ 
+        static int xyz_isc_txd_encap(void *arg, if_pkt_info_t pi) {
+            
+        }
         
 
 
