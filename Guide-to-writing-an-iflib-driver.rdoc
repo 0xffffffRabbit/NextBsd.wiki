@@ -206,6 +206,7 @@ Troubleshooting: admin que will either be first or last depending upon driver sp
 
         static int xyz_msix_que(void *arg)
         static int xyz_msix_link(void *arg)
+
 MSIX Interrupt and link interrupt service routines are required and should take a void *arg (pointer to softc structure) and return FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
 
 === Packet Transmit and Receive
