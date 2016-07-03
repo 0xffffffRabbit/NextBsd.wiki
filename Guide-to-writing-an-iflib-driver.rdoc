@@ -239,6 +239,10 @@ isc_txd_encap routine maps the mbufs to tx descriptors allowing the TX engine to
 
 isc_txd_flush advances the Transmit Descriptor Tail telling the hardware that this frame is available to transmit. arg refers to softc adapter, txqid is the id number of the particular transmit queue, and pidx is the id of the packet to transmit. 
 
+isc_txd_credits_update reclaims buffers for completed transmissions. If the hardware is done processing the packet then put the associated buffer on the free queue. If the routine is called by iflib_tx_credits_update the clear flag will be true, otherwise if it is called by iflib_txq_can_drain the flag will be false. 
+
+
+
        
 
 
