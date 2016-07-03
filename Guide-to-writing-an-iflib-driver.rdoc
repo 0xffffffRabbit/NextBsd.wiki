@@ -243,19 +243,17 @@ isc_txd_flush advances the Transmit Descriptor Tail telling the hardware that th
         static int 
         ixl_isc_txd_credits_update(void *arg, uint16_t qid, uint32_t cidx, bool clear) {
             struct ixl_vsi		*vsi = arg;
-	    if_softc_ctx_t		scctx = vsi->shared;
-	    struct ixl_tx_queue	        *que = &vsi->tx_queues[qid];
+            if_softc_ctx_t		scctx = vsi->shared;
+            struct ixl_tx_queue	        *que = &vsi->tx_queues[qid];
+            int head, credits;
 
-	    int head, credits;
-
-	    /* Get the Head WB value */
-	    head = ixl_get_tx_head(que);
-
-	    credits = head - cidx;
-	    if (credits < 0)
-		credits += scctx->isc_ntxd;
-	    return (credits);
-         }
+            /* Get the Head WB value */
+            head = ixl_get_tx_head(que);
+            credits = head - cidx;
+            if (credits < 0)
+                credits += scctx->isc_ntxd;
+            return (credits);
+        }
 
 isc_txd_credits_update reclaims buffers for completed transmissions. If the hardware is done processing the packet then put the associated buffer on the free queue. If the routine is called by iflib_tx_credits_update the clear flag will be true, otherwise if it is called by iflib_txq_can_drain the flag will be false. 
 
