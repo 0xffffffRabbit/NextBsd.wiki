@@ -224,12 +224,10 @@ Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then
              xyz_intr
         }; 
 
-         
-isc_txd_encap function prepares a packet for transmission by setting up the appropriate context descriptor for VLAN, CSUM, or TSO and marking the end of packet. It updates the pi->ipi_new_pidx to the next packet.
- 
-        static int xyz_isc_txd_encap(void *arg, if_pkt_info_t pi) {
-            
-        }
+Recommend: Look at how other iflib drivers implement their txrx functions.   
+    
+isc_txd_encap routine maps the mbufs to tx descriptors allowing the TX engine to transmit the packets. The code in isc_txd_encap should incorporate the original drivers xmit function code that is not handled in iflib. This should include setting up the appropriate context descriptor for VLAN, CSUM, or TSO and marking the end of packet. It should update the pi->ipi_new_pidx to the next packet. IFLIB handles all bus mapping and mbuf management. IFLIB provides if_pkt_info_t pi, a packet information structure containing information on the mbuf to be sent. 
+
         
 
 
