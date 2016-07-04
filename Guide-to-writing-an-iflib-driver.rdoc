@@ -241,7 +241,7 @@ isc_txd_encap routine maps the mbufs to tx descriptors allowing the TX engine to
             IXGBE_WRITE_REG(&arg->hw, txr->tail, pidx); 
        }
 
-isc_txd_flush advances the Transmit Descriptor Tail telling the hardware that this frame is available to transmit. Similarly isc_rxd_flush advances the Receive Tail descriptor. arg refers to softc adapter, txqid is the id number of the particular transmit queue, and pidx is the id of the packet to transmit. 
+isc_txd_flush advances the Transmit Descriptor Tail telling the hardware that this frame is available to transmit. Similarly isc_rxd_flush advances the Receive Tail Descriptor. arg refers to softc adapter, txqid is the id number of the particular transmit queue, and pidx is the id of the packet to transmit. 
 
         /* Example Code */
         static int 
