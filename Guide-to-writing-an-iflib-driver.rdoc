@@ -263,7 +263,7 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
               ....
               for (i = 0, next_pidx = pidx; i < count; i++) {
                    rxr->rx_base[next_pidx].read.pkt_addr = htole64(paddrs[i]);
-                   if (++next_pidx == ixgbe_sctx->isc_nrxd)
+                   if (++next_pidx == xyz_sctx->isc_nrxd)
                        next_pidx = 0;
               }
          }
@@ -271,7 +271,27 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
 isc_rxd_refill repopulates a receive queue free-buffer list with count new packets. The routine simply reads in new frames provided at physical address paddrs into the driver's receive descriptors. 
 
        /* Example Code - isc_rxd_available */
-       
+       static int em_isc_rxd_available(void *arg, uint16_t rxqid, uint32_t idx) {
+              ....
+              union xyz_rx_desc_extended *rxd;
+              u32                 staterr = 0; 
+              int                      cnt, i;
+
+              for (cnt = 0, i = idx; cnt < scctx->isc_nrxd;) {
+                   rxd = &rxr->rx_base[i];
+                   staterr = le32toh(rxd->wb.upper.status_error);
+              
+                   if ((staterr & E1000_RXD_STAT_DD) == 0) {
+                        break;
+                   }
+                   if (++i == scctx->isc_nrxd) {
+                       i = 0;
+                   }
+                   if (staterr & E1000_RXD_STAT_EOP)
+                       cnt++; 
+               }
+          return (cnt);
+       }
 
 
 
