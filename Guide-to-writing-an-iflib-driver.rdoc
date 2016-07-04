@@ -276,13 +276,7 @@ isc_rxd_refill repopulates a receive queue free-buffer list with count new packe
               for (cnt = 0, i = idx; cnt < scctx->isc_nrxd;) {
                    rxd = &rxr->rx_base[i];
                    staterr = le32toh(rxd->wb.upper.status_error);
-              
-                   if ((staterr & E1000_RXD_STAT_DD) == 0) {
-                        break;
-                   }
-                   if (++i == scctx->isc_nrxd) {
-                       i = 0;
-                   }
+                   .....
                    if (staterr & E1000_RXD_STAT_EOP)
                        cnt++; 
                }
