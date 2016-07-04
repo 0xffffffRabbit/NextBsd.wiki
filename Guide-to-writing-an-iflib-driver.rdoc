@@ -283,7 +283,12 @@ isc_rxd_refill repopulates a receive queue free-buffer list with count new packe
           return (cnt);
        }
 
-xyz_isc_rxd_available returns a count of new descriptors available with new information. 
+isc_rxd_available returns a count of new descriptors available. It should iterate through through the descriptors. It should not increment the count for empty descriptors. This count is used by iflib_rxeof to determine how many times to call iflib_rxd_pkt_get. 
+
+isc_rxd_pkt_get returns the next packet and fills in the if_rxd_info_t structure.
+* Fill in ri->iri_len, ri->iri_vtag, ri->iri_flags, and ri->iri_vtag
+* Handle any receive checksum
+* Handle packet fragments - struct if_rxd_frag 
 
 
 
