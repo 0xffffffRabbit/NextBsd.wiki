@@ -60,14 +60,14 @@ isc_rxd_flush updates the producer pointer on free list _flid_ in queue set numb
            
         typedef struct if_rxd_info {
               /* set by iflib */
-              uint16_t iri_qsidx;	    /* qset index */
-              uint16_t iri_vtag;		    /* vlan tag - if flag set */
-              uint16_t iri_len;		    /* packet length */
-              uint32_t iri_cidx;		    /* consumer index of cq */
-              struct ifnet *iri_ifp;	    /* some drivers >1 interface per softc */
+              uint16_t iri_qsidx;           /* qset index */
+              uint16_t iri_vtag;            /* vlan tag - if flag set */
+              uint16_t iri_len;             /* packet length */
+              uint32_t iri_cidx;	            /* consumer index of cq */
+              struct ifnet *iri_ifp;        /* some drivers >1 interface per softc */
               
               /* Updated by the driver */ 
-              uint32_t iri_flowid;	   /* RSS hash for packet */
+              uint32_t iri_flowid;         /* RSS hash for packet */
 	      int      iri_flags;	   /* mbuf flags for packet */
 	      uint32_t iri_csum_flags;     /* m_pkthdr csum flags */
 	      uint32_t iri_csum_data;	   /* m_pkthdr csum data */
