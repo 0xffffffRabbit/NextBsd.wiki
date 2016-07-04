@@ -268,8 +268,9 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
               }
          }
 
-isc_rxd_refill repopulates a receive queue free-buffer list with count new packets. The routine simply reads in new frames provided at physical address paddrs[i] into the driver's receive descriptor. 
+isc_rxd_refill repopulates a receive queue free-buffer list with count new packets. The routine simply reads in new frames provided at physical address paddrs into the driver's receive descriptors. 
 
+       /* Example Code - isc_rxd_available */
        
 
 
