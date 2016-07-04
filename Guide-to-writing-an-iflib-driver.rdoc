@@ -188,16 +188,18 @@ Troubleshooting: admin que will either be first or last depending upon driver sp
            struct  xyz_rx_queue *rx_que = xyz_softc->rx_queues;
            struct  xyz_tx_queue *tx_que; 
            ....
-           for (int i = 0; i < xyz_softc->num_rx_queues; i++, vectors++, xyz_softc->rx_queues++) {
+           for (int i = 0; i < xyz_softc->num_rx_queues; i++, vectors++, 
+                                              xyz_softc->rx_queues++) {
                 rid = vector + 1; 
-                iflib_irq_alloc_generic(ctx, &rx_que->que_irq, rid, IFLIB_INTR_RX, xyz_msix_que,
-                                        rx_que, rx_que->index, buf)
+                iflib_irq_alloc_generic(ctx, &rx_que->que_irq, rid, IFLIB_INTR_RX, 
+                                        xyz_msix_que, rx_que, rx_que->index, buf)
            }
            ....
            for (int i = 0; i < xyz_softc->num_tx_queues; i++) {
                 snprintf(buf, sizeof(buf), "txq%d", i); 
                 tx_que = &adapter->tx_queues[i];
-                iflib_softirq_alloc_generic(ctx, rid, IFLIB_INTR_TX, tx_que, tx_que->txr.me, buf); 
+                iflib_softirq_alloc_generic(ctx, rid, IFLIB_INTR_TX, tx_que, 
+                                                          tx_que->txr.me, buf); 
            }
            rid = vector + 1; 
            iflib_irq_alloc_generic(ctx, &adapter->irq, rid, IFLIB_INTR_ADMIN, 
@@ -272,6 +274,8 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
                        next_pidx = 0;
               }
          }
+
+isc_rxd_refill 
 
        
 
