@@ -283,6 +283,8 @@ isc_rxd_refill repopulates a receive queue free-buffer list with count new packe
           return (cnt);
        }
 
+xyz_isc_rxd_available returns a count of new descriptors available with new information. 
+
 
 
      
