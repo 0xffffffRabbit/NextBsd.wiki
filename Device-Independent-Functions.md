@@ -36,7 +36,7 @@ iflib_config_gtask init provides an interface for asynchronous code execution. T
 
 ### Useful Auxiliary Functions
      void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
-Registers the device mac with IFLIB. Troubleshooting: Function should be called in ifdi_attach_pre.
+Registers the device mac with IFLIB. Troubleshooting: Function should always be called in ifdi_attach_pre.
 
 ### Commonly Used IFLIB Field Accessors
 
