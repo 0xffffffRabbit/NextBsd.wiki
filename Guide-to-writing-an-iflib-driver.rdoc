@@ -257,7 +257,21 @@ isc_txd_flush advances the Transmit Descriptor Tail telling the hardware that th
 
 isc_txd_credits_update reclaims buffers for completed transmissions. If the hardware is done processing the packet then put the associated buffer on the free queue. If the routine is called by iflib_tx_credits_update the clear flag will be true, otherwise if it is called by iflib_txq_can_drain the flag will be false. 
 
+        /* Example Code - isc_rxd_refill */
+        static void xyz_isc_rxd_refill(void *arg, uint16_t rxqid, uint8_t flid __unused,
+                    uint32_t pidx, uint64_t *paddrs, caddr_t *vaddrs __unused, uint16_t count) {
+              struct adapter *sc       = arg; 
+              struct ix_rx_queue *que  = &sc->rx_queues[rxqid];
+              struct rx_ring *rxr      = &que->rxr; 
+              int			i;
+              uint32_t next_pidx;
 
+              for (i = 0, next_pidx = pidx; i < count; i++) {
+                   rxr->rx_base[next_pidx].read.pkt_addr = htole64(paddrs[i]);
+                   if (++next_pidx == ixgbe_sctx->isc_nrxd)
+                       next_pidx = 0;
+              }
+         }
 
        
 
