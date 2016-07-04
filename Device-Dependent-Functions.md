@@ -50,16 +50,16 @@ ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VL
 Initialization routine used in two ways. It is used by the stack as init entry point in the network interface structure. It is also used by the driver for hardware/software initialization to get a consistent state (reset the chip and enable the receiver unit). Troubleshooting: It should mark the interface as running, but not active (IFF_DRV_RUNNING, ~IIF_DRV_OACTIVE).
 
      void ifdi_stop(if_ctx_t ctx)
-_ifdi_stop should disable all traffic on the interface. It should update the stack by setting the link_up to false and calling _if_update_admin_status.
+ifdi_stop should disable all traffic on the interface. It should update the stack by setting the link_up to false and calling _if_update_admin_status.
 
      void ifdi_multi_set(if_ctx_t ctx)
-_ifdi_multi_set sets up the multicast table. The routine is called whenever the multicast address list is updated.  
+ifdi_multi_set sets up the multicast table. The routine is called whenever the multicast address list is updated.  
 
      int ifdi_mtu_set(if_ctx_t ctx, uint32_t mtu)
-_ifdi_mtu_set is the ioctl mtu entry point. It sets the interface mtu to _mtu_ and returns 0 on success. 
+ifdi_mtu_set is the ioctl mtu entry point. It sets the interface mtu to _mtu_ and returns 0 on success. 
 
      void ifdi_media_status(if_ctx_t ctx, struct ifmediareq *ifr)
-_ifdi_media_status is called whenever the user queries the media status (i.e. link, speed, etc) of the interface using ifconfig. Troubleshooting: The driver is expected to set the link type and speed in ifmr->ifm_active.
+ifdi_media_status is called whenever the user queries the media status (i.e. link, speed, etc) of the interface using ifconfig. Troubleshooting: The driver is expected to set the link type and speed in ifmr->ifm_active.
 
      int ifdi_media_change(if_ctx_t ctx)
 _ifdi_media_change is called to change various media options (ie. link, speed/duplex, etc.) when the user uses media options with ifconfig. 
