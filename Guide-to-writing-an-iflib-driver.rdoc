@@ -271,12 +271,8 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
 isc_rxd_refill repopulates a receive queue free-buffer list with count new packets. The routine simply reads in new frames provided at physical address paddrs into the driver's receive descriptors. 
 
        /* Example Code - isc_rxd_available */
-       static int em_isc_rxd_available(void *arg, uint16_t rxqid, uint32_t idx) {
+       static int xyz_isc_rxd_available(void *arg, uint16_t rxqid, uint32_t idx) {
               ....
-              union xyz_rx_desc_extended *rxd;
-              u32                 staterr = 0; 
-              int                      cnt, i;
-
               for (cnt = 0, i = idx; cnt < scctx->isc_nrxd;) {
                    rxd = &rxr->rx_base[i];
                    staterr = le32toh(rxd->wb.upper.status_error);
