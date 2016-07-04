@@ -47,7 +47,7 @@ ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VL
 **Change of State Handlers**
 
      void ifdi_init(if_ctx_t ctx) 
-Initialization routine used in two ways. It is used by the stack as init entry point in the network interface structure. It is also used by the driver for hardware/software initialization to get a consistent state (reset the chip and enable the receiver unit. Troubleshooting: It should mark the interface as running, but not active (IFF_DRV_RUNNING, ~IIF_DRV_OACTIVE).
+Initialization routine used in two ways. It is used by the stack as init entry point in the network interface structure. It is also used by the driver for hardware/software initialization to get a consistent state (reset the chip and enable the receiver unit). Troubleshooting: It should mark the interface as running, but not active (IFF_DRV_RUNNING, ~IIF_DRV_OACTIVE).
 
      void ifdi_stop(if_ctx_t ctx)
 _ifdi_stop should disable all traffic on the interface. It should update the stack by setting the link_up to false and calling _if_update_admin_status.
