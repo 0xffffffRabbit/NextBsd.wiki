@@ -34,11 +34,11 @@ Function is called after queues and interrupts have been allocated and setup. Co
 
      void ifdi_vlan_register(if_ctx_t ctx, uint16_t vtag)
 
-_ifdi_vlan_register is called by the VLAN config eventhandler. _vtag_ is the new VLAN tag.
+ifdi_vlan_register is called by the VLAN config eventhandler. _vtag_ is the new VLAN tag.
 
     void ifdi_vlan_unregister(if_ctx_t ctx, uint16_t vtag)
 
-_ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VLAN tag.
+ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VLAN tag.
 
     int ifdi_suspend(if_ctx_t ctx)
     int ifdi_resume(if_ctx_t ctx)
