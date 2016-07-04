@@ -54,7 +54,7 @@ Returns a pointer to the driver's network interface media structure
 
      if_softc_ctx_t iflib_get_softc_ctx(if_ctx_t ctx)
  Returns a softc context structure containing device values after initialziation
- Troubleshooting: Values should be initialized in attach_pre or attach_post code section
+ Troubleshooting: Values should be initialized in attach_pre.
 
      if_shared_ctx_t iflib_get_sctx(if_ctx_t ctx) 
 Returns a shared context structure containing initialization values for a device
