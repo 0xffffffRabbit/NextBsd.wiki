@@ -1,6 +1,6 @@
-=== Guide to writing an iflib driver
+== Guide to writing an iflib driver
 
-== Setup and Initialization 
+=== Setup and Initialization 
 1. #include "ifdi_if.h" 
 
 2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
