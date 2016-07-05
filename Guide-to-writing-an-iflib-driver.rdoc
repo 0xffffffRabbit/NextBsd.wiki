@@ -108,13 +108,6 @@
             ... 
         } *if_softc_ctx_t; 
 
-9. Implement an optional attach_post function to initialize values after iflib attach is called.
-It may include the following:
-* Setup OS specific network interface
-* Initialization of Statistics 
-* Set an initial default control flow & dmac value
-* Let the hardware know that the driver is loaded 
-
 * Initialize certain fields in if_softc_ctx_t 
 * Initialize the struct xyz_softc
 * Initialize .isc_nrxd, .isc_ntxd .isc_txqsizes, .isc_rxqsizes .isc_max_txqsets /.isc_max_rxsets
@@ -122,6 +115,12 @@ It may include the following:
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
+9. Implement an optional attach_post function to initialize values after iflib attach is called.
+It may include the following:
+* Setup OS specific network interface
+* Initialization of Statistics 
+* Set an initial default control flow & dmac value
+* Let the hardware know that the driver is loaded 
 
 10. Implement code for detach, suspend, resume, and shutdown as is necessary
     	DEVMETHOD(ifdi_detach, xyz_if_detach),     
