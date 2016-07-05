@@ -1,7 +1,7 @@
 == Guide to writing an iflib driver
 
 === Setup and Initialization 
-=1. #include "ifdi_if.h" 
+=====1. #include "ifdi_if.h" 
 
 2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
@@ -97,7 +97,7 @@
           return (my_sctx);
         } 
 
-8. Implement the Attach_pre function:
+=====8. Implement the Attach_pre function:
         typedef struct if_softc_ctx {
            int isc_msix_bar;           /* MSIX Base Address Register */
            int isc_tx_nsegments;       /* Number of Transmit Segments */ 
@@ -114,7 +114,7 @@
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
-=9. Implement an optional attach_post function to initialize values after iflib attach is called.
+=====9. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
