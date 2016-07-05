@@ -122,12 +122,12 @@ It may include the following:
 * Let the hardware know that the driver is loaded 
 
 =======10. Implement code for detach, suspend, resume, and shutdown as is necessary
-    	DEVMETHOD(ifdi_detach, xyz_if_detach)     
-	DEVMETHOD(ifdi_shutdown, xyz_if_shutdown)
-	DEVMETHOD(ifdi_suspend, xyz_if_suspend)
-	DEVMETHOD(ifdi_resume, xyz_if_resume)
+    	DEVMETHOD(ifdi_detach, xyz_if_detach),
+        DEVMETHOD(ifdi_shutdown, xyz_if_shutdown),
+        DEVMETHOD(ifdi_suspend, xyz_if_suspend),
+        DEVMETHOD(ifdi_resume, xyz_if_resume)
 
-11. Implement code for transmission, receive queues, and freeing queues - 
+=======11. Implement code for transmission, receive queues, and freeing queues - 
         DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
         DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
         DEVMETHOD(ifdi_queues_free, xyz_if_queues_free)
