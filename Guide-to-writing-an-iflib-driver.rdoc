@@ -1,6 +1,6 @@
 == Guide to writing an iflib driver
 
-==== Header File - 
+==== Header File 
 1. #include <net/iflib.h>
 2. #include "ifdi_if.h"
 3. Add unit64_t paddr variable to transmit and receive ring respectively to store physical address
