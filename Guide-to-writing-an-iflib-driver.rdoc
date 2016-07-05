@@ -1,7 +1,7 @@
 == Guide to writing an iflib driver
 
 === Setup and Initialization 
-======1. #include "ifdi_if.h" 
+=======1. #include "ifdi_if.h" 
 
 =======2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
@@ -11,7 +11,7 @@
          PVID_END
     }; 
 
-3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
+=======3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
     /* FreeBSD Device Interface Entry Points */   
     static device_method_t xyz_if_methods[] = {
         /* Device interface */
@@ -30,7 +30,7 @@
         DEVMETHOD_END
     }; 
 
-4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
+=======4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
    Troubleshooting: This module depends on iflib being in the kernel. 
 
     MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
