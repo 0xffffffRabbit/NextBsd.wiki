@@ -6,7 +6,7 @@
 3. Add unit64_t paddr variable to transmit and receive ring respectively to store physical address
 4. Recommend removing variables that iflib provides - next_avail_desc, next_to_clean, next_to_refresh, num_desc, buf ring, dma & lock related variables
 5. Separate the driver queue struct that is an interrupt container for the associated tx and rx ring into 2 separate structures. The receive queue should contain a struct if_irq for interrupts. 
-6. Adapter structure should contain if_ctx_t, if_softc_ctx_t variables
+6. Adapter structure should contain if_ctx_t & if_softc_ctx_t variables and a struct if_irq.
 7. Change struct task to struct grouptask
 
 === Setup and Initialization 
