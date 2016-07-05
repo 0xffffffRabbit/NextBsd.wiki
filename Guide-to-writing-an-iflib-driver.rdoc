@@ -179,10 +179,10 @@ It may include the following:
 Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function, code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc, and mbuf related code.
 Troubleshooting: Substitute iflib_link_state_change function for any existing link_state_change function.
 
-13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
+=======13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
 === Interrupts
-14. Setup MSIX/MSI/Legacy interrupt routines and handlers
+1. Setup MSIX/MSI/Legacy interrupt routines and handlers
 Troubleshooting: admin que will either be first or last depending upon driver specifications 
         static int xyz_if_msix_intr_assign(if_ctx_t ctx, int msix) {
            struct  xyz_rx_queue *rx_que = xyz_softc->rx_queues;
