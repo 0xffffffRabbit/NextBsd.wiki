@@ -78,11 +78,11 @@ isc_rxd_flush updates the producer pointer on free list _flid_ in queue set numb
         } *if_rxd_info_t;
 
         typedef struct if_rxd_frag {
-	      uint8_t irf_flid;               /* free list id */
-	      uint16_t irf_idx;               /* fragment index */ 
+              uint8_t irf_flid;            /* free list id */
+              uint16_t irf_idx;            /* fragment index */ 
         } *if_rxd_frag_t;
 
-struct if_rxd_info contains packet information for a single receive software descriptor. 
+struct if_rxd_info contains packet information for a single receive software descriptor. Struct if_rxd_frag contains fragment information necessary for assembly of fragments by iflib. Troubleshooting: Developer will always need to set values for ri->iri_frags and ri->iri_nfrags. 
 
         int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)  
 isc_rxd_pkt_get is called by iflib_rxeof to get the next receive packet and finish initialization of the ri structure. It should make sure that bad packets are discarded, return 0 upon success, and errno on failure.       
