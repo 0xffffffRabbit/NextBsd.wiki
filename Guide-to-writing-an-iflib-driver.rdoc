@@ -286,7 +286,7 @@ isc_rxd_available returns a count of new descriptors available. It should iterat
 isc_rxd_pkt_get returns the next packet and fills in the if_rxd_info_t structure.
 * Fill in ri->iri_len, ri->iri_vtag, ri->iri_flags, and ri->iri_vtag
 * Handle any receive checksum
-* Handle packet fragments - struct if_rxd_frag 
+* Handle packet fragments - Fill in the struct if_rxd_frag 
 
 
 
