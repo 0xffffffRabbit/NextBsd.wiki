@@ -216,7 +216,7 @@ Troubleshooting: admin que will either be allocated first or last depending upon
         static int xyz_msix_que(void *arg)
         static int xyz_msix_link(void *arg)
 
-MSIX Interrupt and link interrupt service routines are required and should take a void *arg (pointer to softc structure) and return FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
+MSIX Interrupt and link interrupt service routines are required and should take a void *arg (pointer to softc structure). Routines return FILTER_HANDLED if there is no work to be done. For example if the interrupt is not ours or there is stats collection. FILTER_SCHEDULE_THREAD is returned to schedule the thread for additional work. 
 
 ==== Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
