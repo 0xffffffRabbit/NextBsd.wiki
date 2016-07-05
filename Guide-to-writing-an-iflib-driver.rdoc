@@ -114,7 +114,7 @@
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
-(9. Implement an optional attach_post function to initialize values after iflib attach is called.
+9. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
