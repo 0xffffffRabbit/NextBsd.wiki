@@ -98,16 +98,15 @@
         } 
 
 8. Implement the Attach_pre function:
-  typedef struct if_softc_ctx {
-        int isc_msix_bar;           /* MSIX Base Address Register */
-        int isc_tx_nsegments;       /* Number of Transmit Segments */ 
-        int isc_tx_tso_segments_max;/* Max Transmit TSO Segments */
-        int isc_tx_tso_size_max;    /* Max Transmit TSO Size  */
-        int isc_tx_tso_segsize_max; /* Max Transmit TSO Segment Size */ 
-        int isc_rss_table_size; /* RSS Table Size- Required for Multiple Queues */  
-          ... 
-   } *if_softc_ctx_t; 
-
+        typedef struct if_softc_ctx {
+           int isc_msix_bar;           /* MSIX Base Address Register */
+           int isc_tx_nsegments;       /* Number of Transmit Segments */ 
+           int isc_tx_tso_segments_max;/* Max Transmit TSO Segments */
+           int isc_tx_tso_size_max;    /* Max Transmit TSO Size  */
+           int isc_tx_tso_segsize_max; /* Max Transmit TSO Segment Size */ 
+           int isc_rss_table_size; /* RSS Table Size- Required for Multiple Queues */  
+            ... 
+        } *if_softc_ctx_t; 
 
 9. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
