@@ -183,7 +183,7 @@ Troubleshooting: Substitute iflib_link_state_change function for any existing li
 
 === Interrupts
 1. Setup MSIX/MSI/Legacy interrupt routines and handlers
-Troubleshooting: admin que will either be first or last depending upon driver specifications 
+Troubleshooting: admin que will either be allocated first or last depending upon driver specifications 
         static int xyz_if_msix_intr_assign(if_ctx_t ctx, int msix) {
            struct  xyz_rx_queue *rx_que = xyz_softc->rx_queues;
            struct  xyz_tx_queue *tx_que; 
