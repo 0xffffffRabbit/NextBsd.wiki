@@ -257,7 +257,7 @@ isc_txd_credits_update reclaims buffers for completed transmissions. If the hard
 
         /* Example Code - isc_rxd_refill */
         static void xyz_isc_rxd_refill(void *arg, uint16_t rxqid, uint8_t flid __unused,
-                    uint32_t pidx, uint64_t *paddrs, caddr_t *vaddrs __unused, uint16_t count) {
+              uint32_t pidx, uint64_t *paddrs, caddr_t *vaddrs __unused, uint16_t count) {
               ....
               for (i = 0, next_pidx = pidx; i < count; i++) {
                    rxr->rx_base[next_pidx].read.pkt_addr = htole64(paddrs[i]);
