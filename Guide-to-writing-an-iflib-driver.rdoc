@@ -1,9 +1,16 @@
 == Guide to writing an iflib driver
 
-=== Setup and Initialization 
-1. #include "ifdi_if.h" 
+=== Header File - 
+1. #include <net/iflib.h>
+2. #include "ifdi_if.h"
+3. Add unit64_t paddr variable to transmit and receive ring respectively to store physical address
+4. Recommend removing variables that iflib provides - next_avail_desc, next_to_clean, next_to_refresh, num_desc, buf ring, dma & lock related variables
+5. Separate the driver queue struct that is an interrupt container for the associated tx and rx ring into 2 separate structures. The receive queue should contain a struct if_irq for interrupts. 
+6. Adapter structure should contain if_ctx_t, if_softc_ctx_t 
+7. Change struct task to struct grouptask
 
-2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
+=== Setup and Initialization 
+1. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
     static pci_vendor_info_t my_vendor_info_array[] = {
          PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) v1 Network Driver"),
@@ -11,7 +18,7 @@
          PVID_END
     }; 
 
-3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
+2. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
     /* FreeBSD Device Interface Entry Points */   
     static device_method_t xyz_if_methods[] = {
         /* Device interface */
@@ -30,7 +37,7 @@
         DEVMETHOD_END
     }; 
 
-4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
+3. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
    Troubleshooting: This module depends on iflib being in the kernel. 
 
     MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
@@ -46,7 +53,7 @@
         "xyz_if", xyz_if_methods, sizeof(struct xyz_softc)
     }; 
 
-5. The iflib shared context structure if_shared_ctx contains initialization values. 
+4. The iflib shared context structure if_shared_ctx contains initialization values. 
    The following fields must be completed prior to driver registration: 
 
     static struct if_shared_ctx my_sctx_init = {
@@ -86,10 +93,10 @@
        ........
     };
 
-6. Set my_sctx iflib shared context varible to the initialized context values.
+5. Set my_sctx iflib shared context varible to the initialized context values.
        if_shared_ctx_t my_sctx = &my_sctx_init; 
 
-7. Create a my_register_function. This function will do any necessary runtime checking on kenv tunable variables. It will return the shared context my_sctx. 
+6. Create a my_register_function. This function will do any necessary runtime checking on kenv tunable variables. It will return the shared context my_sctx. 
         static void *
         my_register_function(device_t dev) 
         {
@@ -97,7 +104,7 @@
           return (my_sctx);
         } 
 
-8. Implement the Attach_pre function:
+7. Implement the Attach_pre function:
         typedef struct if_softc_ctx {
            int isc_msix_bar;           /* MSIX Base Address Register */
            int isc_tx_nsegments;       /* Number of Transmit Segments */ 
@@ -114,20 +121,20 @@
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
-=======9. Implement an optional attach_post function to initialize values after iflib attach is called.
+=======8. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
 * Set an initial default control flow & dmac value
 * Let the hardware know that the driver is loaded 
 
-=======10. Implement code for detach, suspend, resume, and shutdown as is necessary
+=======9. Implement code for detach, suspend, resume, and shutdown as is necessary
      DEVMETHOD(ifdi_detach, xyz_if_detach),
      DEVMETHOD(ifdi_shutdown, xyz_if_shutdown),
      DEVMETHOD(ifdi_suspend, xyz_if_suspend),
      DEVMETHOD(ifdi_resume, xyz_if_resume)
 
-=======11. Implement code for transmission, receive queues, and freeing queues - 
+=======10. Implement code for transmission, receive queues, and freeing queues - 
         DEVMETHOD(ifdi_tx_queues_alloc, xyz_if_tx_queues_alloc),
         DEVMETHOD(ifdi_rx_queues_alloc, xyz_if_rx_queues_alloc),
         DEVMETHOD(ifdi_queues_free, xyz_if_queues_free)
@@ -162,7 +169,7 @@ It may include the following:
             ....
         }
 
-=======12. Implement code for Required Functions
+=======11. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
         DEVMETHOD(ifdi_init, xyz_if_init), 
         DEVMETHOD(ifdi_media_status, xyz_if_media_status)
@@ -179,7 +186,7 @@ It may include the following:
 Notes: You should be able to remove most instances of these functions from your code: callout functions, probe function, code referencing locks or mutexes, dma related functions, bus alloc/teardown/setup_intr functions, vlan attach/detach, buf_ring_alloc, and mbuf related code.
 Troubleshooting: Substitute iflib_link_state_change function for any existing link_state_change function.
 
-=======13. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
+=======12. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
 === Interrupts
 1. Setup MSIX/MSI/Legacy interrupt routines and handlers
