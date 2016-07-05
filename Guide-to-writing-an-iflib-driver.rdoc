@@ -1,6 +1,6 @@
 == Guide to writing an iflib driver
 
-=== Header File - 
+==== Header File - 
 1. #include <net/iflib.h>
 2. #include "ifdi_if.h"
 3. Add unit64_t paddr variable to transmit and receive ring respectively to store physical address
@@ -9,7 +9,7 @@
 6. Adapter structure should contain if_ctx_t & if_softc_ctx_t variables and a struct if_irq.
 7. Change struct task to struct grouptask
 
-=== Setup and Initialization 
+==== Setup and Initialization 
 1. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
     static pci_vendor_info_t my_vendor_info_array[] = {
