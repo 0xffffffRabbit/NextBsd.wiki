@@ -107,14 +107,14 @@
            int isc_rss_table_size; /* RSS Table Size- Required for Multiple Queues */  
             ... 
         } *if_softc_ctx_t; 
-Initialize certain fields in if_softc_ctx_t 
-Initialize the struct xyz_softc
-Initialize .isc_nrxd, .isc_ntxd .isc_txqsizes, .isc_rxqsizes .isc_max_txqsets /.isc_max_rxsets
-Allocate pci resources, multicast array memory, and initialize shared code.
-Setup some sysctls for the tunable interrupt delays
-Notify iflib of the driver's mac address by using iflib_set_mac
- 
-9. Implement an optional attach_post function to initialize values after iflib attach is called.
+* Initialize certain fields in if_softc_ctx_t 
+* Initialize the struct xyz_softc
+* Initialize .isc_nrxd, .isc_ntxd .isc_txqsizes, .isc_rxqsizes .isc_max_txqsets /.isc_max_rxsets
+* Allocate pci resources, multicast array memory, and initialize shared code.
+* Setup some sysctls for the tunable interrupt delays
+* Notify iflib of the driver's mac address by using iflib_set_mac
+
+(1) 9. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
