@@ -1,9 +1,9 @@
 == Guide to writing an iflib driver
 
 === Setup and Initialization 
-=======1. #include "ifdi_if.h" 
+1. #include "ifdi_if.h" 
 
-=======2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
+2. Create the PCI DEVICE ID Table -- This table is used by probe to select devices to load. Each entry contains your PCI IDs and device strings using the format: PVID($Vendor_Id, $Device_Id, $Subvendor_Id, "$String_Index") with PVID_END as the last entry. Troubleshooting: If your driver will not load re-check this section. 
 
     static pci_vendor_info_t my_vendor_info_array[] = {
          PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) v1 Network Driver"),
@@ -11,7 +11,7 @@
          PVID_END
     }; 
 
-=======3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
+3. Create Device Method Table - Maps standard device methods to iflib and custom driver functions. A developer will need to write a mandatory my_register_function to register a driver with the iflib framework. Note: If the driver is non-IOV then the my_register_function is the only function that needs to be written.
     /* FreeBSD Device Interface Entry Points */   
     static device_method_t xyz_if_methods[] = {
         /* Device interface */
@@ -30,7 +30,7 @@
         DEVMETHOD_END
     }; 
 
-=======4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
+4. Complete _if_methods table to declare device independent functions and add iflib to MODULE_DEPEND.
    Troubleshooting: This module depends on iflib being in the kernel. 
 
     MODULE_DEPEND(xyz, iflib, 1, 1, 1); 
@@ -97,7 +97,7 @@
           return (my_sctx);
         } 
 
-=====8. Implement the Attach_pre function:
+8. Implement the Attach_pre function:
         typedef struct if_softc_ctx {
            int isc_msix_bar;           /* MSIX Base Address Register */
            int isc_tx_nsegments;       /* Number of Transmit Segments */ 
@@ -114,7 +114,7 @@
 * Setup some sysctls for the tunable interrupt delays
 * Notify iflib of the driver's mac address by using iflib_set_mac
 
-=====9. Implement an optional attach_post function to initialize values after iflib attach is called.
+=======9. Implement an optional attach_post function to initialize values after iflib attach is called.
 It may include the following:
 * Setup OS specific network interface
 * Initialization of Statistics 
