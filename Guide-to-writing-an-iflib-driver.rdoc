@@ -188,7 +188,7 @@ Troubleshooting: Substitute iflib_link_state_change function for any existing li
 
 =======12. Ioctl - There should be no ioctl function as iflib calls individual functions (ie xyz_if_init, xyz_if_mtu_set, etc) directly to configure the interface depending upon the case (ie. case SIOCSIFMTU, case SIOCADDMULTI, etc). 
 
-=== Interrupts
+==== Interrupts
 1. Setup MSIX/MSI/Legacy interrupt routines and handlers
 Troubleshooting: admin que will either be allocated first or last depending upon driver specifications 
         static int xyz_if_msix_intr_assign(if_ctx_t ctx, int msix) {
@@ -218,7 +218,7 @@ Troubleshooting: admin que will either be allocated first or last depending upon
 
 MSIX Interrupt and link interrupt service routines are required and should take a void *arg (pointer to softc structure) and return FILTER_HANDLED or FILTER_SCHEDULE_THREAD. 
 
-=== Packet Transmit and Receive
+==== Packet Transmit and Receive
 Recommend: Place transmit & receive code in another file ie. xyz_txrx.c and then reference it in the main file
         extern struct if_txrx xyz_txrx;
 
