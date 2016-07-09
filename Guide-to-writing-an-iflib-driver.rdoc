@@ -169,6 +169,8 @@ It may include the following:
             ....
         }
 
+Troubleshooting: You don't need iflib_config_gtask_init for link task. 
+
 =======11. Implement code for Required Functions
         DEVMETHOD(ifdi_mtu_set, xyz_if_mtu_set),
         DEVMETHOD(ifdi_init, xyz_if_init), 
