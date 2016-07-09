@@ -31,9 +31,9 @@ iflib_admin_intr_deferred enqueues the admin task. It is called whenever there i
 
         void iflib_config_gtask_init(if_ctx_t ctx, struct grouptask *gtask, 
              task_fn_t *fn, char *name)
-iflib_config_gtask init provides an interface for asynchronous code execution. The function _fn_ is registered with the grouptask _gtask_ for execution later. Troubleshooting: The routine should be called during queue allocation to register any grouptasks and their handler functions. (ie. ifconfig_gtask_init(ctx, &my_driver_softc->mod_task, my_driver_handler_mod, "mod_task"); 
+iflib_config_gtask init provides an interface for asynchronous code execution. The function _fn_ is registered with the grouptask _gtask_ for execution later. Troubleshooting: The routine should be called during queue allocation to register any grouptasks and their handler functions. (ie. ifconfig_gtask_init(ctx, &my_driver_softc->mod_task, my_driver_handler_mod, "mod_task").
+Note: You don't need to use iflib_config_gtask_init for link tasks as iflib_admin_intr_deferred handles this. 
       
-
 ### Useful Auxiliary Functions
      void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
 Registers the device mac with IFLIB. Troubleshooting: Function should always be called in ifdi_attach_pre.
