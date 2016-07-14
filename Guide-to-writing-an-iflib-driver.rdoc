@@ -16,6 +16,7 @@
     static pci_vendor_info_t my_vendor_info_array[] = {
          PVID(MY_VENDOR_ID, MY_DEVICE_ID_1, "MegaCorp(R) v1 Network Driver"),
          PVID(MY_VENDOR_ID, MY_DEVICE_ID_2, "MegaCorp(R) v2 Network Driver"),
+         ...
          PVID_END
     }; 
 
