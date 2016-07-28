@@ -5,7 +5,7 @@ IFLIB simplifies the process of writing and debugging device drivers by creating
 * Handles memory management by allocating, loading, and destroying bus dma. 
 * Manages mbufs transparently for all drivers
 * Manages interrupts, by handling their allocation and assignment. 
-* Handles locking entirely for most driver
+* Handles locking entirely for most drivers
 
 The IFLIB framework consists of device dependent and device independent configuration functions. The device dependent functions are those functions written by the developer that are registered with iflib by the driver. These functions communicate the unique characteristics of a particular driver to the iflib framework. Device independent functions are routines called from within the iflib framework. Some iflib functions may be used directly by developers in lieu of writing their own routines. 
 
