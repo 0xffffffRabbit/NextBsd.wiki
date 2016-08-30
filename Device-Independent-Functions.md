@@ -19,7 +19,8 @@ Suspend a device by calling the device dependent suspend function and bus_generi
        int iflib_device_resume(device_t dev)
 Resume a device by calling the device dependent resume function, the iflib_init_locked function, and bus_generic_resume.
 
-       int iflib_device_register(device_t dev, void *sc, if_shared_ctx_t sctx, if_ctx_t *ctxp)
+       int iflib_device_register(device_t dev, void *sc, 
+           if_shared_ctx_t sctx, if_ctx_t *ctxp)
 Register a device with the iflib framework. Allocate and initialize the if_ctx_t structure. Setup and initialize the MSI or MSI/X interrupt queues if necessary. Allocate memory for queues and qset structure setup.
 
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
