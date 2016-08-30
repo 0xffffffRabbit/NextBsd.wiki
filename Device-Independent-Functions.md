@@ -7,11 +7,20 @@ Highly Recommend: Use all the iflib functions related to interrupts in your code
 ### Interrupt Functions
 Whenever an interface receives a packet, it sends an interrupt. This causes the associated interrupt handler to execute. You should allocate interrupts and register their handlers with either iflib_irq_alloc_generic or iflib_irq_alloc (for legacy use). The developer defined implementation of ifdi_msix_intr_assign should include the iflib interrupt allocations functions (ie. iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc).  
 
-       iflib_device_attach
-       iflib_device_detach
-       iflib_device_suspend
-       iflib_device_resume
-       iflib_device_register
+       int iflib_device_attach(device_t dev)
+Function initiates a device registration with the iflib framework. It calls the iflib_register function, which is responsible for allocating and initializing the if_ctx_t structure.
+
+       int iflib_device_detach(device_t dev)
+Shutdown and detach the device. Unregister vlan events, drain any dependent tasks, and release irq, pci, and msix memory.
+
+       int iflib_device_suspend(device_t dev)
+Suspend a device by calling the device dependent suspend function and bus_generic_suspend.
+
+       int iflib_device_resume(device_t dev)
+Resume a device by calling the device dependent resume function, the iflib_init_locked function, and bus_generic_resume.
+
+       int iflib_device_register(device_t dev, void *sc, if_shared_ctx_t sctx, if_ctx_t *ctxp)
+Register a device with the iflib framework. Allocate and initialize the if_ctx_t structure. Setup and initialize the MSI or MSI/X interrupt queues if necessary. Allocate memory for queues and qset structure setup.
 
        int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
