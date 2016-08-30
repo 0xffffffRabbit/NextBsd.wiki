@@ -1,6 +1,6 @@
 ## IFLIB library functions - Device Independent
 
-IFLIB library functions are those used internally by the iflib framework. Developers may wish to use these functions in lieu of writing their own routines. 
+Device independent functions are independent of the underlying hardware type or configuration. They are found exclusively in iflib and are used internally by the IFLIB framework. Developers may wish to use some functions in lieu of writing their own routines.
 
 Highly Recommend: Use all the iflib functions related to interrupts in your code. 
 
