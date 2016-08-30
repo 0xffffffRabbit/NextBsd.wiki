@@ -54,6 +54,9 @@ Note: You don't need to use iflib_config_gtask_init for link tasks as iflib_admi
      void iflib_set_mac(if_ctx_t ctx, uint8_t mac[ETHER_ADDR_LEN])
 Registers the device mac with IFLIB. Troubleshooting: Function should always be called in ifdi_attach_pre.
 
+     void iflib_led_create(if_ctx_t ctx)
+Calls led_create to initialize the ctx->ifc_led_dev field
+
 ### Commonly Used IFLIB Field Accessors
 
      void * iflib_get_softc(if_ctx_t ctx) 
