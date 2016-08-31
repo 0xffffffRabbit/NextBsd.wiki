@@ -4,8 +4,7 @@ Device independent functions are independent of the underlying hardware type or 
 
 Highly Recommend: Use all the iflib functions related to interrupts in your code. 
 
-### Interrupt Functions
-Whenever an interface receives a packet, it sends an interrupt. This causes the associated interrupt handler to execute. You should allocate interrupts and register their handlers with either iflib_irq_alloc_generic or iflib_irq_alloc (for legacy use). The developer defined implementation of ifdi_msix_intr_assign should include the iflib interrupt allocations functions (ie. iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc).  
+### Device Registration Functions 
 
        int iflib_device_attach(device_t dev)
 Function initiates a device registration with the iflib framework. It calls the iflib_register function, which is responsible for allocating and initializing the if_ctx_t structure.
@@ -22,6 +21,9 @@ Resume a device by calling the device dependent resume function, the iflib_init_
        int iflib_device_register(device_t dev, void *sc, 
            if_shared_ctx_t sctx, if_ctx_t *ctxp)
 Register a device with the iflib framework. Allocate and initialize the if_ctx_t structure. Setup and initialize the MSI or MSI/X interrupt queues if necessary. Allocate memory for queues and qset structure setup.
+
+### Interrupt Functions
+Whenever an interface receives a packet, it sends an interrupt. This causes the associated interrupt handler to execute. You should allocate interrupts and register their handlers with either iflib_irq_alloc_generic or iflib_irq_alloc (for legacy use). The developer defined implementation of ifdi_msix_intr_assign should include the iflib interrupt allocations functions (ie. iflib_irq_alloc_generic, iflib_softirq_alloc_generic, and iflib_irq_alloc).  
 
        int iflib_irq_alloc_generic(if_ctx_t ctx, if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
