@@ -23,7 +23,7 @@ Resume a device by calling the device dependent resume function, the iflib_init_
            if_shared_ctx_t sctx, if_ctx_t *ctxp)
 Register a device with the iflib framework. Allocate and initialize the if_ctx_t structure. Setup and initialize the MSI or MSI/X interrupt queues if necessary. Allocate memory for queues and qset structure setup.
 
-       int iflib_irq_alloc_generic(if_ctx_t ctx if_irq_t irq, int rid, 
+       int iflib_irq_alloc_generic(if_ctx_t ctx, if_irq_t irq, int rid, 
            iflib_intr_type_t type, driver_filter_t *filter, void *filter_arg, 
            int qid, char *name)
 iflib_irq_alloc allocates a fast interrupt for a particular _irq_ of type [IFLIB_INTR_RX, IFLIB_INTR_LINK, IFLIB_INTR_TX] with an identifying number _rid_ and _name_. The function _filter_ with arguments _filter_arg_ will be executed whenever an associated interrupt is called (ie. tx, rx, or link) along with iflib_fast_intr to enqueue the grouptask. Note: Drivers with dedicated tx interrupts are expected to install a _filter_ that simply calculates the number of available descriptors (credits).
