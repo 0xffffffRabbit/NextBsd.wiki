@@ -16,7 +16,7 @@ _rx_unavail_ - Number of times iflib_rxeof called iflib_rxd_avail and returned w
 
 _fast_intrs_ - Number of times fast interrupts were called. 
 
-_rx_intr_enables_ Counter incremented each time queue interrupts are enabled after iflib_rxeof returns with zero packets remaining to process. 
+_rx_intr_enables_ - Counter incremented each time queue interrupts are enabled after iflib_rxeof returns with zero packets remaining to process. 
 
 _task_fn_rx_ - Number of times receive interrupts are called. 
 
