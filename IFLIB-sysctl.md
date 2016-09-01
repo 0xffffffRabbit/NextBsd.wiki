@@ -26,7 +26,7 @@ _intr_link_ - Number of times the link interrupt is called.
 
 _encap_txd_encap_fail_ - Number of times isc_txd_encap function returns with a failure error. 
 
-_encap_txq_avail_fail_ - Number of times that the number of segments is greater than the number of transmit queues available during the function call iflib_encap.
+_encap_txq_avail_fail_ - Counter is incremented each time the number of segments is greater than the number of transmit queues available during the function call iflib_encap.
 
 _encap_txd_encap_fail_ - Number of times that isc_txd_encap returns a failure error. 
 
@@ -34,8 +34,9 @@ _encap_load_mbuf_fail_ - Number of times iflib_busdma_load_mbuf_sg returns an er
 
 _txq_drain_encapfail_ - Number of times that ifib_encap returns an error value of ENOBUFS.
 
-_txq_drain_notready_ 
-_txq_drain_oactive_
+_txq_drain_notready_- Counter incremented during iflib_txq_drain each time that the drain is not ready. Either !IFF_DRV_RUNNING or !LINK_ACTIVE.
+ 
+_txq_drain_oactive_ - 
 _txq_drain_flushing_
 _fl_refills_large_
 _fl_refills_
