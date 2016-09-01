@@ -40,8 +40,9 @@ _txq_drain_oactive_ - Number of drain oactives. Called in the iflib_txq_drain fu
  
 _txq_drain_flushing_ - Incremented each time IFC_QFLUSH flag is set when the iflib_txq_drain function is called.
 
-_fl_refills_large_
-_fl_refills_
+_fl_refills_ - Incremented whenever the iflib_fl_refill function is called. 
+_fl_refills_large_ - Incremented whenever the iflib_fl_refill function is called and the count is greater than 8. 
+
 _rx_allocs_
 
 _tx_frees_ - Number of times m_free is called to free mbufs due to transmission errors. 
