@@ -36,8 +36,10 @@ _txq_drain_encapfail_ - Number of times that ifib_encap returns an error value o
 
 _txq_drain_notready_- Counter incremented during iflib_txq_drain each time that the drain is not ready. Either !IFF_DRV_RUNNING or !LINK_ACTIVE.
  
-_txq_drain_oactive_ - 
-_txq_drain_flushing_
+_txq_drain_oactive_ - Number of drain oactives. Called in the iflib_txq_drain function.
+ 
+_txq_drain_flushing_ - Incremented each time IFC_QFLUSH flag is set when the iflib_txq_drain function is called.
+
 _fl_refills_large_
 _fl_refills_
 _rx_allocs_
