@@ -26,19 +26,26 @@ _intr_link_ - Number of times the link interrupt is called.
 
 _encap_txd_encap_fail_ - Number of times isc_txd_encap function returns with a failure error. 
 
-_encap_txq_avail_fail_ - Number of transmit queue avail failures. 
-_encap_txd_encap_fail_ - Number of driver encap failures.
-_encap_load_mbuf_fail_ - Number of bus dma load failures.
+_encap_txq_avail_fail_ - Number of times that the number of segments is greater than the number of transmit queues available during the function call iflib_encap.
 
-txq_drain_encapfail
-txq_drain_notready
-txq_drain_oactive
-txq_drain_flushing
-fl_refills_large
-fl_refills
-rx_allocs
-tx_frees
-tx_encap
-tx_sent
-tx_seen
-min_tx_latency
+_encap_txd_encap_fail_ - Number of times that isc_txd_encap returns a failure error. 
+
+_encap_load_mbuf_fail_ - Number of times iflib_busdma_load_mbuf_sg returns an error. 
+
+_txq_drain_encapfail_ - Number of times that ifib_encap returns an error value of ENOBUFS.
+
+_txq_drain_notready_ 
+_txq_drain_oactive_
+_txq_drain_flushing_
+_fl_refills_large_
+_fl_refills_
+_rx_allocs_
+
+_tx_frees_ - Number of times m_free is called to free mbufs due to transmission errors. 
+
+_tx_encap_ - Number of packets encapsulated successfully by isc_txd_encap for transmission. 
+
+_tx_sent_ - Number of packets successfully transmitted 
+
+_tx_seen_
+_min_tx_latency_
