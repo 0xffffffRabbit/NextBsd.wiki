@@ -18,13 +18,18 @@ _fast_intrs_ - Number of times fast interrupts were called.
 
 _rx_intr_enables_ Counter incremented each time queue interrupts are enabled after iflib_rxeof returns with zero packets remaining to process. 
 
-_task_fn_rx_ -
+_task_fn_rx_ - Number of times receive interrupts are called. 
 
-intr_msix
-intr_link
-encap_txd_encap_fail
-encap_txd_avail_fail
-encap_load_mbuf_fail
+_intr_msix_ - Number of times msix interrupt is called.
+
+_intr_link_ - Number of times the link interrupt is called.
+
+_encap_txd_encap_fail_ - Number of times isc_txd_encap function returns with a failure error. 
+
+_encap_txq_avail_fail_ - Number of transmit queue avail failures. 
+_encap_txd_encap_fail_ - Number of driver encap failures.
+_encap_load_mbuf_fail_ - Number of bus dma load failures.
+
 txq_drain_encapfail
 txq_drain_notready
 txq_drain_oactive
