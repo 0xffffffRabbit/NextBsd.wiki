@@ -10,7 +10,7 @@ _rx_if_input_ - Number of times iflib_rxeof called if_input.
 
 _rx_zero_len_ - Number of times iflib_rxeof received mbufs of length zero.
 
-_rx_ctx_inactive_ - Number of times iflib_rxeof called with inactive context. IFF_DRV_RUNNING flag set to zero.
+_rx_ctx_inactive_ - Number of times iflib_rxeof called with inactive context, i.e. IFF_DRV_RUNNING flag set to zero.
 
 _rx_unavail_ - Number of times iflib_rxeof called iflib_rxd_avail and returned with no available data. 
 
