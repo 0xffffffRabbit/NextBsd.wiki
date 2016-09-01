@@ -41,15 +41,17 @@ _txq_drain_oactive_ - Number of drain oactives. Called in the iflib_txq_drain fu
 _txq_drain_flushing_ - Incremented each time IFC_QFLUSH flag is set when the iflib_txq_drain function is called.
 
 _fl_refills_ - Incremented whenever the iflib_fl_refill function is called. 
+
 _fl_refills_large_ - Incremented whenever the iflib_fl_refill function is called and the count is greater than 8. 
 
-_rx_allocs_ - 
+_rx_allocs_ - Number of receive mbufs allocated. 
 
 _tx_frees_ - Number of times m_free is called to free mbufs due to transmission errors. 
 
 _tx_encap_ - Number of packets encapsulated successfully by isc_txd_encap for transmission. 
 
-_tx_sent_ - Number of packets successfully transmitted 
+_tx_sent_ - Number of packets successfully transmitted. 
 
-_tx_seen_
-_min_tx_latency_
+_tx_seen_ - Number  of packets that should be transmitted.
+
+_min_tx_latency_ - Default is to defer updates to the doorbell register on transmit. This minimizes transmit latency at the possible expense of throughput. 
